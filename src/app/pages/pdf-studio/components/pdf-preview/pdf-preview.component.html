@@ -1,0 +1,118 @@
+<article
+  class="paper-sheet"
+  [class.is-compact]="doc().density === 'compact'"
+  [style.--pdf-accent]="accentHex()"
+  aria-label="Live A4 Resume PDF Preview"
+>
+  <div class="paper-accent-bar" aria-hidden="true"></div>
+
+  <div class="paper-body">
+    <header class="paper-header">
+      <h2 class="paper-name">{{ doc().header.name || 'Your Name' }}</h2>
+      @if (doc().header.title) {
+        <p class="paper-role">{{ doc().header.title }}</p>
+      }
+      @if (contactItems().length > 0) {
+        <p class="paper-contacts">
+          @for (item of contactItems(); track item; let last = $last) {
+            <span>{{ item }}</span>
+            @if (!last) {
+              <span class="paper-sep" aria-hidden="true">|</span>
+            }
+          }
+        </p>
+      }
+    </header>
+
+    @if (doc().showSummary && doc().summary.trim()) {
+      <section class="paper-section">
+        <h3 class="paper-section-title">Professional Summary</h3>
+        <p class="paper-text">{{ doc().summary }}</p>
+      </section>
+    }
+
+    @if (visibleExperiences().length > 0) {
+      <section class="paper-section">
+        <h3 class="paper-section-title">Work Experience</h3>
+
+        @for (exp of visibleExperiences(); track exp.id) {
+          <div class="paper-exp">
+            <div class="paper-exp-head">
+              <strong class="paper-company">{{ exp.company }}</strong>
+              <span class="paper-period">{{ exp.period }}</span>
+            </div>
+            @if (exp.position) {
+              <p class="paper-position">{{ exp.position }}</p>
+            }
+
+            @for (proj of exp.projects; track proj.id) {
+              <div class="paper-project">
+                <div class="paper-project-head">
+                  <strong class="paper-project-title">{{ proj.title }}</strong>
+                  @if (proj.domain) {
+                    <span class="paper-project-domain">— {{ proj.domain }}</span>
+                  }
+                </div>
+                @if (proj.summary) {
+                  <p class="paper-text">{{ proj.summary }}</p>
+                }
+                @if (proj.highlights.length > 0) {
+                  <ul class="paper-bullets">
+                    @for (bullet of proj.highlights; track $index) {
+                      @if (bullet.trim()) {
+                        <li>{{ bullet }}</li>
+                      }
+                    }
+                  </ul>
+                }
+                @if (doc().showTechStack && proj.techs.length > 0) {
+                  <p class="paper-techs">Tech Stack: {{ proj.techs.join(', ') }}</p>
+                }
+              </div>
+            }
+          </div>
+        }
+      </section>
+    }
+
+    @if (doc().coreSkills.length > 0 || (doc().showSoftSkills && doc().softSkills.length > 0)) {
+      <section class="paper-section">
+        <h3 class="paper-section-title">Skills</h3>
+        @if (doc().coreSkills.length > 0) {
+          <p class="paper-text">
+            <strong>Core Technologies:</strong> {{ doc().coreSkills.join(' · ') }}
+          </p>
+        }
+        @if (doc().showSoftSkills && doc().softSkills.length > 0) {
+          <p class="paper-text paper-text--spaced">
+            <strong>Soft Skills:</strong> {{ doc().softSkills.join(' · ') }}
+          </p>
+        }
+      </section>
+    }
+
+    @if (visibleEducations().length > 0) {
+      <section class="paper-section">
+        <h3 class="paper-section-title">Education</h3>
+        @for (edu of visibleEducations(); track edu.id) {
+          <div class="paper-edu">
+            <div class="paper-exp-head">
+              <strong class="paper-company">{{ edu.title }}</strong>
+              <span class="paper-period">{{ edu.period }}</span>
+            </div>
+            @if (edu.institution) {
+              <p class="paper-text">{{ edu.institution }}</p>
+            }
+          </div>
+        }
+      </section>
+    }
+
+    @if (doc().showLanguages && languageLine()) {
+      <section class="paper-section">
+        <h3 class="paper-section-title">Languages</h3>
+        <p class="paper-text">{{ languageLine() }}</p>
+      </section>
+    }
+  </div>
+</article>

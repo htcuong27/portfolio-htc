@@ -1,0 +1,94 @@
+<article
+  id="system-blueprint-panel"
+  role="tabpanel"
+  class="blueprint-panel"
+  [attr.aria-labelledby]="tabId()"
+>
+  <header class="blueprint-header">
+    <div class="blueprint-heading">
+      <div class="blueprint-title-row">
+        <h3 class="blueprint-title">{{ system().title }}</h3>
+        @if (system().domain) {
+          <span class="arch-chip arch-chip--mono">{{ system().domain }}</span>
+        }
+      </div>
+      <p class="blueprint-provenance font-mono tabular-nums">
+        <span class="prov-company">{{ system().company }}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ system().position }}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ system().period }}</span>
+      </p>
+      @if (system().summary) {
+        <p class="blueprint-summary">{{ system().summary }}</p>
+      }
+    </div>
+
+    <a
+      [routerLink]="['/resume']"
+      [queryParams]="{ project: system().title }"
+      class="arch-btn arch-btn--ghost dossier-btn"
+    >
+      <span>Inspect full dossier</span>
+      <svg class="inline-arrow" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
+      </svg>
+    </a>
+  </header>
+
+  <div class="blueprint-columns">
+    <div class="spec-col">
+      <div class="spec-col-head">
+        <h4 class="spec-heading">Engineering Responsibilities</h4>
+        <span class="spec-count font-mono tabular-nums">{{ system().responsibilities.length }}</span>
+      </div>
+      <ul class="spec-list">
+        @for (resp of system().responsibilities; track resp) {
+          <li class="spec-item">
+            <svg class="spec-bullet" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.5 6h7M6.5 3l3 3-3 3" />
+            </svg>
+            <span>{{ resp }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="spec-col">
+      <div class="spec-col-head">
+        <h4 class="spec-heading">Delivered Outcomes</h4>
+        <span class="spec-count font-mono tabular-nums">{{ system().achievements.length }}</span>
+      </div>
+      <ul class="spec-list">
+        @for (ach of system().achievements; track ach) {
+          <li class="spec-item">
+            <svg class="spec-bullet" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.5 6.2L5 8.7 9.5 3.5" />
+            </svg>
+            <span>{{ ach }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <footer class="blueprint-footer">
+    <span class="stack-caption font-mono">Architecture Stack (filter archive):</span>
+    <ul class="tech-list" aria-label="System technologies">
+      @for (tech of system().techs; track tech) {
+        <li>
+          <a
+            [routerLink]="['/resume']"
+            [queryParams]="{ tech: tech }"
+            class="arch-chip arch-chip--mono"
+          >
+            <span>{{ tech }}</span>
+            <svg class="chip-arrow" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M3.5 8.5l5-5M4.5 3.5h4v4" />
+            </svg>
+          </a>
+        </li>
+      }
+    </ul>
+  </footer>
+</article>

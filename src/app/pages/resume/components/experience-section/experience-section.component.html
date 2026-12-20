@@ -1,0 +1,55 @@
+<section
+  id="career-chronology"
+  class="chronology-section"
+  aria-labelledby="chronology-heading"
+>
+  <app-timeline-header
+    headingId="chronology-heading"
+    title="Career Chronology &"
+    accent="Systems"
+    [meta]="metaSummary()"
+  >
+    @if (groups().length > 0) {
+      <button
+        type="button"
+        class="arch-btn arch-btn--ghost chronology-toggle-all"
+        (click)="toggleAllSpecs.emit()"
+      >
+        {{ allExpanded() ? 'Collapse all specs' : 'Expand all specs' }}
+      </button>
+    }
+  </app-timeline-header>
+
+  @if (groups().length > 0) {
+    <ol class="chronology-ledger">
+      @for (group of groups(); track group.item.company + group.item.period) {
+        <li class="chronology-ledger__item">
+          <app-experience-item
+            [item]="group.item"
+            [totalOrgProjects]="group.totalOrgProjects"
+            [activeTech]="activeTech()"
+            [highlightedProject]="highlightedProject()"
+            [expandedMap]="expandedMap()"
+            [defaultExpanded]="allExpanded()"
+            (techToggle)="techToggle.emit($event)"
+            (projectExpandToggle)="projectExpandToggle.emit($event)"
+          />
+        </li>
+      }
+    </ol>
+  } @else {
+    <div class="empty-ledger arch-slab" role="status">
+      <h3 class="empty-ledger__title">No matching engineering specifications</h3>
+      <p class="empty-ledger__desc">
+        None of the {{ totalProjects() }} archived production systems matched the active filter criteria. Reset the filter state to restore the complete chronology.
+      </p>
+      <button
+        type="button"
+        class="arch-btn arch-btn--primary empty-ledger__btn"
+        (click)="resetFilters.emit()"
+      >
+        Reset filters
+      </button>
+    </div>
+  }
+</section>

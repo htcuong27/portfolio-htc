@@ -1,0 +1,142 @@
+<dialog #dialogEl class="studio-dialog pin-vault" aria-labelledby="pin-vault-title">
+  <form class="vault-shell" (submit)="onSubmit($event)">
+    <div class="vault-badge" [attr.data-state]="effectiveState()" aria-hidden="true">
+      @if (effectiveState() === 'success') {
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+          <path
+            class="check-path"
+            d="M5 12.5L10 17.5L19 7.5"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <rect
+            x="5"
+            y="10.5"
+            width="14"
+            height="10"
+            rx="2.5"
+            stroke="currentColor"
+            stroke-width="1.8"
+          />
+          <path
+            d="M8.25 10.5V7.75a3.75 3.75 0 1 1 7.5 0v2.75"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+          <circle cx="12" cy="15.5" r="1.25" fill="currentColor" />
+        </svg>
+      }
+    </div>
+
+    <div class="vault-copy">
+      <h2 id="pin-vault-title" class="vault-title">Authorize Server Save</h2>
+      <p class="vault-sub">
+        Enter your 4-digit Studio PIN to push changes to <code>{{ targetLabel() }}</code>.
+      </p>
+    </div>
+
+    <div
+      class="pin-slots"
+      [class.is-error]="effectiveState() === 'error'"
+      [class.is-success]="effectiveState() === 'success'"
+      (click)="focusInput()"
+    >
+      <label class="visually-hidden" for="studio-pin-input">4-digit security PIN</label>
+      <input
+        #pinInputEl
+        id="studio-pin-input"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        autocomplete="one-time-code"
+        class="pin-hidden-input"
+        [value]="pin()"
+        (input)="onRawInput($event)"
+        (paste)="onPaste($event)"
+      />
+
+      @for (idx of slots; track idx) {
+        <div
+          class="pin-cell"
+          [class.is-filled]="pin().length > idx"
+          [class.is-active]="pin().length === idx && vaultState() === 'idle'"
+        >
+          @if (pin().length > idx) {
+            <span class="pin-dot" aria-hidden="true"></span>
+          } @else if (pin().length === idx && vaultState() === 'idle') {
+            <span class="pin-caret" aria-hidden="true"></span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="vault-feedback" aria-live="polite">
+      @if (saving()) {
+        <span class="vault-msg vault-msg--saving">Pushing data.json to server...</span>
+      } @else if (displayError()) {
+        <span class="vault-msg vault-msg--err" role="alert">{{ displayError() }}</span>
+      } @else if (vaultState() === 'success') {
+        <span class="vault-msg vault-msg--ok">PIN verified</span>
+      } @else {
+        <span class="vault-msg">Type, paste, or tap digits below</span>
+      }
+    </div>
+
+    <div class="keypad" role="group" aria-label="Numeric PIN keypad">
+      @for (digit of keypadDigits; track digit) {
+        <button
+          type="button"
+          class="key-btn"
+          [disabled]="saving()"
+          (click)="pressDigit(digit)"
+        >
+          {{ digit }}
+        </button>
+      }
+      <button
+        type="button"
+        class="key-btn key-btn--muted"
+        [disabled]="saving()"
+        (click)="pressClear()"
+      >
+        Clear
+      </button>
+      <button
+        type="button"
+        class="key-btn"
+        [disabled]="saving()"
+        (click)="pressDigit('0')"
+      >
+        0
+      </button>
+      <button
+        type="button"
+        class="key-btn key-btn--muted"
+        aria-label="Backspace"
+        [disabled]="saving()"
+        (click)="pressBackspace()"
+      >
+        ⌫
+      </button>
+    </div>
+
+    <div class="vault-footer">
+      <button type="button" class="arch-btn arch-btn--ghost" (click)="close()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="arch-btn arch-btn--primary"
+        [disabled]="saving() || pin().length < 4"
+      >
+        {{ saving() ? 'Saving...' : 'Verify & Push' }}
+      </button>
+    </div>
+  </form>
+</dialog>

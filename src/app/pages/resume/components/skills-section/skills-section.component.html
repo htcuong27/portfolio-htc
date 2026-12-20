@@ -1,0 +1,62 @@
+<section class="competency-section" aria-labelledby="competency-heading">
+  <app-timeline-header
+    headingId="competency-heading"
+    title="Competency"
+    accent="Matrix"
+    [meta]="matrixMeta()"
+  />
+
+  <div class="competency-grid">
+    @if (coreSkillMetrics().length > 0) {
+      <article class="competency-slab arch-slab">
+        <div class="competency-slab__head">
+          <h3 class="competency-slab__title">Core Engineering Stack</h3>
+          <p class="competency-slab__note">
+            Select any numbered technology to cross-filter matching systems in the chronology above.
+          </p>
+        </div>
+
+        <div class="skill-chip-grid" role="group" aria-label="Core engineering skills">
+          @for (item of coreSkillMetrics(); track item.name) {
+            @if (item.projectCount > 0) {
+              <button
+                type="button"
+                class="arch-chip core-skill-btn"
+                [class.arch-chip--active]="isSkillActive(item.name)"
+                [attr.aria-pressed]="isSkillActive(item.name)"
+                (click)="onSelectSkill(item.name)"
+              >
+                <span class="core-skill-btn__name">{{ item.name }}</span>
+                <span
+                  class="core-skill-btn__badge tabular-nums"
+                  [attr.aria-label]="item.projectCount + ' archived projects'"
+                >
+                  {{ item.projectCount }}
+                </span>
+              </button>
+            } @else {
+              <span class="arch-chip core-skill-static">{{ item.name }}</span>
+            }
+          }
+        </div>
+      </article>
+    }
+
+    @if (softSkills().length > 0) {
+      <article class="competency-slab arch-slab">
+        <div class="competency-slab__head">
+          <h3 class="competency-slab__title">Collaborative &amp; Analytical Practice</h3>
+          <p class="competency-slab__note">
+            Team execution disciplines refined across enterprise, consumer, and fintech teams.
+          </p>
+        </div>
+
+        <ul class="skill-chip-grid" aria-label="Collaborative and analytical skills">
+          @for (soft of softSkills(); track soft) {
+            <li class="arch-chip soft-skill-tag">{{ soft }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

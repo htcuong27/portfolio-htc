@@ -1,0 +1,99 @@
+<div class="contact-studio">
+  <header class="dispatch-hero">
+    <h1 class="dispatch-hero__title">
+      Get in <span class="editorial-italic">Touch</span>
+    </h1>
+    <p class="dispatch-hero__lead">
+      Direct contact channels for full-stack software engineering roles, Angular and .NET architecture, and product collaboration with {{ personalInfo().name }} (currently at {{ currentOrg() }}).
+    </p>
+  </header>
+
+  <section class="channel-ledger arch-slab" aria-label="Direct contact channels">
+    <article class="channel-cell">
+      <h2 class="channel-cell__title">Direct Email</h2>
+      <p class="channel-cell__value">{{ personalInfo().email }}</p>
+      <div class="channel-cell__actions">
+        <button
+          type="button"
+          class="arch-btn arch-btn--ghost channel-btn"
+          (click)="copyEmail()"
+        >
+          @if (emailCopied()) {
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.25 8.5L6.5 11.75L12.75 4.75" />
+            </svg>
+            <span>Copied to clipboard</span>
+          } @else {
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" />
+              <path d="M3 10.5V4C3 3.45 3.45 3 4 3H10.5" />
+            </svg>
+            <span>Copy email</span>
+          }
+        </button>
+        <a
+          class="arch-btn arch-btn--primary channel-btn channel-btn--solid"
+          [href]="'mailto:' + personalInfo().email"
+        >
+          <span>Compose mail</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="channel-cell">
+      <h2 class="channel-cell__title">Direct Line</h2>
+      <p class="channel-cell__value tabular-nums">{{ personalInfo().phone }}</p>
+      <div class="channel-cell__actions">
+        <button
+          type="button"
+          class="arch-btn arch-btn--ghost channel-btn"
+          (click)="copyPhone()"
+        >
+          @if (phoneCopied()) {
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.25 8.5L6.5 11.75L12.75 4.75" />
+            </svg>
+            <span>Copied to clipboard</span>
+          } @else {
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" />
+              <path d="M3 10.5V4C3 3.45 3.45 3 4 3H10.5" />
+            </svg>
+            <span>Copy number</span>
+          }
+        </button>
+        <a
+          class="arch-btn arch-btn--ghost channel-btn"
+          [href]="'tel:' + personalInfo().phone"
+        >
+          <span>Call direct</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="channel-cell">
+      <h2 class="channel-cell__title">Network &amp; Coordinates</h2>
+      <p class="channel-cell__value">{{ personalInfo().location }}</p>
+      <p class="channel-cell__subvalue tabular-nums">10.8231° N, 106.6297° E · UTC+7</p>
+      @if (linkedinLink(); as social) {
+        <div class="channel-cell__actions">
+          <a
+            class="arch-btn arch-btn--ghost channel-btn"
+            [href]="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{{ social.platform }} Profile</span>
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 11L11 5M6.5 5H11V9.5" />
+            </svg>
+          </a>
+        </div>
+      }
+    </article>
+  </section>
+
+  <app-contact-form />
+
+  <app-contact-map [locationLabel]="personalInfo().location || 'Ho Chi Minh City, Vietnam'" />
+</div>

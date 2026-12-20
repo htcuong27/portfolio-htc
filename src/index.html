@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Cuong Tan Huynh — Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Cuong Tan Huynh, a Full-Stack Developer in Ho Chi Minh City specializing in Angular, ReactJS, TypeScript, .NET, and SQL Server.">
+  <meta name="author" content="Cuong Tan Huynh">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cuong Tan Huynh — Full-Stack Developer">
+  <meta property="og:description" content="Full-Stack Developer with 6+ years of production experience across Angular, ReactJS, TypeScript, .NET, and SQL Server.">
+  <meta property="og:image" content="./images/my-avatar.webp">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Cuong Tan Huynh — Full-Stack Developer">
+  <meta name="twitter:description" content="Full-Stack Developer with 6+ years of production experience across Angular, ReactJS, TypeScript, .NET, and SQL Server.">
+  <meta name="twitter:image" content="./images/my-avatar.webp">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <script>
+    (function () {
+      var mode = 'dark';
+      try {
+        var saved = localStorage.getItem('htc-theme');
+        if (saved === 'light' || saved === 'dark') {
+          mode = saved;
+        }
+      } catch (_) {}
+      var root = document.documentElement;
+      root.dataset.theme = mode;
+      root.style.colorScheme = mode;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', mode === 'light' ? '#f5f1e8' : '#09090b');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

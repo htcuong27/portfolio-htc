@@ -1,0 +1,85 @@
+<section class="hero" aria-labelledby="about-hero-heading">
+  <h1 id="about-hero-heading" class="hero-title">
+    Building resilient <span class="editorial-italic">full-stack systems</span> &amp; interactive
+    interfaces.
+  </h1>
+
+  <div class="hero-byline">
+    @if (currentRole(); as role) {
+      <span class="byline-item byline-primary">
+        <span class="status-dot" aria-hidden="true"></span>
+        {{ role.position }} · {{ role.company }}
+      </span>
+    }
+    @if (careerSpan()) {
+      <span class="byline-sep" aria-hidden="true">/</span>
+      <span class="byline-item byline-mono tabular-nums">{{ careerSpan() }}</span>
+    }
+    @if (personalInfo().location) {
+      <span class="byline-sep" aria-hidden="true">/</span>
+      <span class="byline-item">{{ personalInfo().location }}</span>
+    }
+  </div>
+
+  @if (summary()) {
+    <p class="hero-narrative">{{ summary() }}</p>
+  }
+
+  <div class="hero-actions">
+    <a [routerLink]="['/resume']" class="arch-btn arch-btn--primary hero-btn">
+      <span class="tabular-nums">
+        {{ totalProjects() > 0 ? 'View all ' + totalProjects() + ' projects' : 'View projects' }}
+      </span>
+      <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" />
+      </svg>
+    </a>
+
+    <a [routerLink]="['/contact']" class="arch-btn arch-btn--ghost hero-btn">
+      <span>Get in touch</span>
+      <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
+      </svg>
+    </a>
+  </div>
+
+  @if (experiences().length > 0 || coreSkills().length > 0) {
+    <dl class="footprint-strip" aria-label="Engineering footprint">
+      <div class="footprint-cell">
+        <dd class="footprint-figure tabular-nums">
+          <span class="figure-num">{{ totalProjects() }}</span>
+          <span class="figure-unit">systems</span>
+        </dd>
+        <dt class="footprint-label">Shipped Production Work</dt>
+        <dd class="footprint-meta tabular-nums">{{ uniqueTechCount() }} distinct technologies deployed</dd>
+      </div>
+
+      <div class="footprint-cell">
+        <dd class="footprint-figure tabular-nums">
+          <span class="figure-num">{{ experiences().length }}</span>
+          <span class="figure-unit">organizations</span>
+        </dd>
+        <dt class="footprint-label">Engineering Tenures</dt>
+        <dd class="footprint-meta">{{ organizationsList() }}</dd>
+      </div>
+
+      <div class="footprint-cell">
+        <dd class="footprint-figure tabular-nums">
+          <span class="figure-num">{{ coreSkills().length }}</span>
+          <span class="figure-unit">core tools</span>
+        </dd>
+        <dt class="footprint-label">Primary Stack</dt>
+        <dd class="footprint-meta">{{ primaryStackSummary() }}</dd>
+      </div>
+
+      <div class="footprint-cell">
+        <dd class="footprint-figure tabular-nums">
+          <span class="figure-num">{{ sortedLanguages().length }}</span>
+          <span class="figure-unit">languages</span>
+        </dd>
+        <dt class="footprint-label">Bilingual Fluency</dt>
+        <dd class="footprint-meta">{{ languagesSummary() }}</dd>
+      </div>
+    </dl>
+  }
+</section>

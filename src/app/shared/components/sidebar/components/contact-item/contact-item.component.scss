@@ -1,0 +1,40 @@
+.ledger-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ledger-label {
+  color: var(--text-muted);
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+}
+
+.ledger-value {
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+
+  &.is-mono {
+    font-family: var(--ff-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  address {
+    font-style: normal;
+  }
+}
+
+.ledger-link {
+  color: var(--text-strong);
+  transition: color var(--motion-fast);
+
+  &:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+}

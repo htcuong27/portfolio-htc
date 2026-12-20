@@ -1,0 +1,301 @@
+{
+  "personalInfo": {
+    "name": "Cuong Tan Huynh",
+    "title": "Full-Stack Developer",
+    "avatar": "./images/my-avatar.webp",
+    "phone": "0968453367",
+    "email": "ht.cuong2501@gmail.com",
+    "web3formsAccessKey": "4878e24b-3fda-4c5b-a490-7a8cee165ea0",
+    "location": "Ho Chi Minh City, Vietnam",
+    "locationUrl": "",
+    "socialLinks": [
+      {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/in/huynhtancuong/",
+        "icon": "linkedin"
+      }
+    ]
+  },
+  "summary": "Full-stack software developer with 6+ years of production experience building scalable web applications across Angular, ReactJS, TypeScript, .NET, and SQL Server. Focused on maintainable frontend architecture, resilient backend APIs, payment and retail commerce workflows, and web application security.",
+  "services": [
+    {
+      "icon": "code-slash",
+      "title": "Full-Stack Web Architecture",
+      "description": "Designing maintainable Angular and ReactJS frontends paired with scalable .NET APIs and SQL Server data models built for long-term growth."
+    },
+    {
+      "icon": "rocket",
+      "title": "Performance & Security Engineering",
+      "description": "Optimizing runtime speed through lazy loading, code splitting, and Core Web Vitals while hardening web apps against XSS via CSP and Nonce."
+    },
+    {
+      "icon": "color-palette",
+      "title": "Interactive & Responsive Interfaces",
+      "description": "Crafting accessible, pixel-accurate UIs across devices—from enterprise admin dashboards and checkout counters to interactive 3D product viewers."
+    }
+  ],
+  "educations": [
+    {
+      "title": "Bachelor of Information Systems",
+      "institution": "University of Information Technology, Ho Chi Minh City",
+      "period": "2014 - 2019",
+      "description": "Bachelor of Information Systems"
+    }
+  ],
+  "experiences": [
+    {
+      "company": "Shinda Technology",
+      "period": "07/2024 - 9/2025",
+      "position": "Software Developer",
+      "projects": [
+        {
+          "title": "MGO",
+          "domain": "Fintech & Payments",
+          "summary": "End-to-end payment, financial trading, and checkout counter platform with external system integrations.",
+          "featured": true,
+          "responsibilities": [
+            "Engineered core payment workflows including transaction processing, order and payment management, OTP verification, and payment link handling",
+            "Built financial trading capabilities covering transaction execution, import/export order processing, and workflow automation",
+            "Developed the Angular Admin Dashboard and customer-facing Checkout Counter",
+            "Implemented scheduled batch processing and integrated external payment and trading services"
+          ],
+          "techs": [
+            "Angular",
+            "TypeScript",
+            "RxJS",
+            ".NET",
+            "SQL Server"
+          ],
+          "achievements": [
+            "Delivered end-to-end financial transaction and payment flows across frontend and backend",
+            "Established reusable Angular UI modules and clean .NET service layers for cross-system integration",
+            "Integrated multi-party external APIs with reliable batch reconciliation"
+          ]
+        },
+        {
+          "title": "PxMart",
+          "domain": "Retail & Commerce",
+          "summary": "Large-scale retail management platform handling orders, invoices, inventory, promotions, and memberships.",
+          "featured": true,
+          "responsibilities": [
+            "Developed full-stack modules for order management, invoicing, inventory tracking, promotions, and member loyalty programs",
+            "Diagnosed and resolved production defects across high-volume retail and data-integration workflows"
+          ],
+          "techs": [
+            "Angular",
+            "TypeScript",
+            "RxJS",
+            ".NET",
+            "SQL Server"
+          ],
+          "achievements": [
+            "Delivered core commerce features for a high-scale retail operations platform",
+            "Strengthened large-scale data processing and backend integration reliability"
+          ]
+        },
+        {
+          "title": "GMM",
+          "domain": "Merchant Platform",
+          "summary": "Full-stack merchant, module, and messaging management suite with automated reporting.",
+          "featured": true,
+          "responsibilities": [
+            "Built frontend and backend features to manage merchants, configurable modules, and system messages",
+            "Designed and implemented .NET backend APIs and SQL Server queries supporting merchant operations"
+          ],
+          "techs": [
+            "Angular",
+            "TypeScript",
+            "RxJS",
+            ".NET",
+            "SQL Server"
+          ],
+          "achievements": [
+            "Owned full-stack delivery of key merchant management workflows across Angular and .NET",
+            "Implemented backend Excel export functionality to streamline operational reporting",
+            "Built reusable UI components and scalable RESTful APIs"
+          ]
+        },
+        {
+          "title": "SeeTheFuture",
+          "domain": "Healthcare & Vision",
+          "summary": "Student eye-examination portal featuring QR authentication and categorized medical image uploads.",
+          "featured": true,
+          "responsibilities": [
+            "Implemented QR code scanning authentication for rapid student and staff sign-in",
+            "Enforced role-based access control restricting eye-exam image uploads to authenticated users while allowing public preview of basic details",
+            "Built structured data-entry forms and categorized client-submitted eye examination imagery"
+          ],
+          "techs": [
+            "Angular",
+            "TypeScript",
+            "RxJS",
+            "Tailwind",
+            "Nebular"
+          ],
+          "achievements": [
+            "Delivered the complete QR-authenticated eye examination submission and categorization workflow under tight timelines",
+            "Ensured accurate validation and structured organization of clinical form and image submissions"
+          ]
+        },
+        {
+          "title": "Message Center",
+          "domain": "Content Management",
+          "summary": "Admin messaging and visual HTML template management system powered by GrapeJS.",
+          "responsibilities": [
+            "Developed messaging workflows to improve usability and administrative control",
+            "Built an admin template builder page to streamline backend content management",
+            "Investigated and resolved critical defects to improve application stability"
+          ],
+          "techs": [
+            "Angular",
+            "TypeScript",
+            "GrapeJS",
+            "RxJS",
+            "Nebular",
+            "Tailwind"
+          ],
+          "achievements": [
+            "Integrated GrapeJS to deliver a visual HTML template editor for non-technical administrators",
+            "Reduced template management friction and stabilized core messaging flows"
+          ]
+        },
+        {
+          "title": "TCB-AM",
+          "domain": "Web Security",
+          "summary": "Frontend security hardening initiative mitigating cross-site scripting (XSS) risks.",
+          "responsibilities": [
+            "Hardened web application security by mitigating XSS vulnerabilities using cryptographic Nonces and strict Content Security Policy (CSP) headers",
+            "Enforced strict CSP and Nonce compliance across the Angular frontend without disrupting application behavior"
+          ],
+          "techs": [
+            "Angular",
+            "CSS",
+            "JavaScript"
+          ],
+          "achievements": [
+            "Enforced strict CSP and Nonce compliance across the Angular frontend without disrupting application behavior"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Zalo",
+      "period": "09/2021 - 02/2023",
+      "position": "Front-end Developer",
+      "projects": [
+        {
+          "title": "Home & Car",
+          "domain": "Real Estate & Automotive 3D",
+          "summary": "Consumer real-estate and vehicle showcase featuring interactive 3D models, custom landing pages, and operator tooling.",
+          "featured": true,
+          "responsibilities": [
+            "Developed user-facing product features across real-estate and automotive web experiences using Angular and ReactJS",
+            "Built internal support tools to streamline daily workflows for the operations team",
+            "Delivered custom promotional landing pages tailored to partner requirements",
+            "Optimized rendering performance, refactored legacy modules, and maintained production stability"
+          ],
+          "techs": [
+            "Angular",
+            "ReactJS",
+            "Redux",
+            "Pug",
+            "Model-Viewer",
+            "TypeScript",
+            "JavaScript",
+            "Jest"
+          ],
+          "achievements": [
+            "Integrated interactive 3D GLTF/GLB vehicle and property models using Google Model-Viewer",
+            "Delivered maintainable, unit-tested frontend features across both Angular and ReactJS/Redux codebases",
+            "Balanced concurrent product features, operator tooling, and partner landing pages on schedule"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Hitachi Vantara",
+      "period": "05/2019 - 08/2021",
+      "position": "Software Developer",
+      "projects": [
+        {
+          "title": "MVS",
+          "domain": "Enterprise Telemetry",
+          "summary": "Public-space people tracking and analytics web platform for enterprise monitoring.",
+          "featured": true,
+          "responsibilities": [
+            "Developed an analysis and tracking web interface for monitoring crowd flow in public spaces",
+            "Maintained and optimized frontend rendering performance to ensure operational reliability"
+          ],
+          "techs": [
+            "Angular",
+            "TypeScript",
+            "Jasmine",
+            "JavaScript",
+            "RxJS"
+          ],
+          "achievements": [
+            "Collaborated directly with Japanese clients via BSE to align technical deliverables with business requirements",
+            "Applied reactive RxJS streams and comprehensive Jasmine unit tests across Agile/Scrum sprints",
+            "Built a solid modular Angular architecture for real-time analytical views"
+          ]
+        },
+        {
+          "title": "Zonar Self-Service",
+          "domain": "Enterprise Portal",
+          "summary": "Self-service enterprise management application built with Angular and NgRx.",
+          "responsibilities": [
+            "Developed self-service management workflows and state-driven UI views in Angular and NgRx",
+            "Implemented predictable NgRx state management and reactive RxJS data flows for management modules",
+            "Partnered closely with UI/UX designers to translate design specifications into accessible components"
+          ],
+          "techs": [
+            "Angular",
+            "NgRx",
+            "TypeScript",
+            "Jasmine",
+            "RxJS"
+          ],
+          "achievements": [
+            "Implemented predictable NgRx state management and reactive RxJS data flows for management modules",
+            "Partnered closely with UI/UX designers to translate design specifications into accessible components"
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "core": [
+      "Angular",
+      "ReactJS",
+      "TypeScript",
+      "JavaScript",
+      "RxJS",
+      "ASP.NET",
+      "SQL Server",
+      "Docker",
+      "CI/CD",
+      "Git",
+      "Claude",
+      "Model-Viewer"
+    ],
+    "soft": [
+      "Flexibility",
+      "Resilience",
+      "Attention to Detail",
+      "Critical Thinking",
+      "Communication",
+      "Collaboration",
+      "Problem-Solving & Analytical Thinking"
+    ]
+  },
+  "languages": [
+    {
+      "name": "English",
+      "level": "Intermediate"
+    },
+    {
+      "name": "Vietnamese",
+      "level": "Native"
+    }
+  ]
+}

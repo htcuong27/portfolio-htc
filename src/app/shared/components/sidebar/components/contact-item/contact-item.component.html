@@ -1,0 +1,19 @@
+<li class="ledger-item">
+  <span class="ledger-label">{{ label() }}</span>
+  <div class="ledger-value" [class.is-mono]="mono()">
+    @switch (type()) {
+      @case ('time') {
+        <time>{{ value() }}</time>
+      }
+      @case ('address') {
+        <address>{{ value() }}</address>
+      }
+      @case ('text') {
+        <span>{{ value() }}</span>
+      }
+      @default {
+        <a [href]="href()" class="ledger-link">{{ value() }}</a>
+      }
+    }
+  </div>
+</li>

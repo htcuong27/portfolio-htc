@@ -1,0 +1,49 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<app-navbar (openPalette)="commandPalette.open()" />
+
+<div class="monograph-shell" [class.monograph-shell--full]="isStudioRoute()">
+  @if (!isStudioRoute()) {
+    <app-sidebar class="monograph-rail" />
+  }
+
+  <div class="monograph-main">
+    <main class="editorial-stage" id="main-content" tabindex="-1">
+      <router-outlet />
+    </main>
+
+    <footer class="monograph-colophon">
+      <div class="colophon-meta">
+        <span class="colophon-owner">{{ personalInfo().name || 'Cuong Tan Huynh' }}</span>
+        @if (personalInfo().title) {
+          <span class="colophon-sep" aria-hidden="true">·</span>
+          <span>{{ personalInfo().title }}</span>
+        }
+        @if (personalInfo().location) {
+          <span class="colophon-sep" aria-hidden="true">·</span>
+          <span>{{ personalInfo().location }}</span>
+        }
+        @if (shippedSystemsCount() > 0) {
+          <span class="colophon-sep" aria-hidden="true">·</span>
+          <span class="font-mono tabular-nums">{{ shippedSystemsCount() }} Shipped Systems</span>
+        }
+      </div>
+
+      <div class="colophon-links">
+        <a routerLink="/about" class="colophon-link">Overview</a>
+        <a routerLink="/resume" class="colophon-link">Archive &amp; Resume</a>
+        <a routerLink="/contact" class="colophon-link">Contact</a>
+        <button
+          type="button"
+          class="colophon-cmd"
+          (click)="commandPalette.open()"
+        >
+          <span>Command Index</span>
+          <kbd>⌘K</kbd>
+        </button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<app-command-palette #commandPalette />

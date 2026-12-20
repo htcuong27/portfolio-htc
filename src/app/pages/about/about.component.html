@@ -1,0 +1,123 @@
+<div class="about-monograph">
+  <app-about-summary
+    [personalInfo]="personalInfo()"
+    [summary]="summary()"
+    [experiences]="experiences()"
+    [coreSkills]="coreSkills()"
+    [languages]="languages()"
+  />
+
+  @if (experiences().length > 0) {
+    <app-featured-systems [experiences]="experiences()" />
+  }
+
+  @if (services().length > 0) {
+    <app-services-section
+      [services]="services()"
+      [coreSkills]="coreSkills()"
+    />
+  }
+
+  @if (enrichedSkills().length > 0 || sortedLanguages().length > 0) {
+    <div class="architecture-matrix">
+      @if (enrichedSkills().length > 0) {
+        <section class="matrix-zone" aria-labelledby="about-skills-heading">
+          <header class="zone-header">
+            <h2 id="about-skills-heading" class="zone-title">
+              Core <span class="editorial-italic">Stack</span> Matrix
+            </h2>
+
+            <div class="domain-filters" role="group" aria-label="Filter core stack by layer">
+              @for (filter of domainFilters(); track filter.id) {
+                <button
+                  type="button"
+                  class="arch-chip domain-pill"
+                  [class.arch-chip--active]="selectedDomain() === filter.id"
+                  [class.is-active]="selectedDomain() === filter.id"
+                  [attr.aria-pressed]="selectedDomain() === filter.id"
+                  (click)="selectDomain(filter.id)"
+                >
+                  <span>{{ filter.label }}</span>
+                  <span class="pill-count tabular-nums">{{ filter.count }}</span>
+                </button>
+              }
+            </div>
+          </header>
+
+          <ul class="stack-cloud">
+            @for (skill of enrichedSkills(); track skill.name) {
+              <li
+                class="stack-entry"
+                [class.is-dimmed]="!isSkillHighlighted(skill)"
+                [class.is-highlighted]="selectedDomain() !== 'all' && isSkillHighlighted(skill)"
+              >
+                @if (skill.projectCount > 0) {
+                  <a
+                    [routerLink]="['/resume']"
+                    [queryParams]="{ tech: skill.archiveQuery }"
+                    class="arch-chip stack-link"
+                  >
+                    <span class="stack-name">{{ skill.name }}</span>
+                    <span class="stack-usage tabular-nums" [attr.title]="skill.projectCount + ' shipped systems'">
+                      {{ skill.projectCount }}
+                    </span>
+                  </a>
+                } @else {
+                  <span class="arch-chip stack-static">
+                    <span class="stack-name">{{ skill.name }}</span>
+                  </span>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (sortedLanguages().length > 0) {
+        <section class="matrix-zone matrix-zone--languages" aria-labelledby="about-languages-heading">
+          <header class="zone-header">
+            <h2 id="about-languages-heading" class="zone-title">
+              Working <span class="editorial-italic">Languages</span>
+            </h2>
+            <p class="zone-note">Technical collaboration, specification writing &amp; client delivery.</p>
+          </header>
+
+          <ul class="language-ledger">
+            @for (lang of sortedLanguages(); track lang.name) {
+              <li class="language-row">
+                <div class="language-main">
+                  <span class="language-name">{{ lang.name }}</span>
+                  <span class="language-sep" aria-hidden="true">—</span>
+                  <span class="language-level">{{ lang.level }}</span>
+                </div>
+
+                <div class="language-meter" aria-hidden="true">
+                  <span class="meter-seg" [class.is-filled]="languageSegments(lang.level) >= 1"></span>
+                  <span class="meter-seg" [class.is-filled]="languageSegments(lang.level) >= 2"></span>
+                  <span class="meter-seg" [class.is-filled]="languageSegments(lang.level) >= 3"></span>
+                  <span class="meter-seg" [class.is-filled]="languageSegments(lang.level) >= 4"></span>
+                </div>
+              </li>
+            }
+          </ul>
+
+          @if (personalInfo().location) {
+            <div class="studio-colophon">
+              <span class="colophon-loc">{{ personalInfo().location }}</span>
+              <a [routerLink]="['/contact']" class="colophon-link">
+                <span>Get in touch</span>
+                <svg viewBox="0 0 14 14" aria-hidden="true">
+                  <path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" />
+                </svg>
+              </a>
+            </div>
+          }
+        </section>
+      }
+    </div>
+  }
+
+  @if (testimonials().length > 0) {
+    <app-testimonials-section [testimonials]="testimonials()" />
+  }
+</div>

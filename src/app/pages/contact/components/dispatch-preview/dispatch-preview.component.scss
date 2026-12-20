@@ -1,0 +1,111 @@
+.envelope {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.envelope__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.envelope__title {
+  color: var(--text-strong);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+}
+
+.envelope__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-chip);
+  color: var(--text-secondary);
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+
+  &.arch-chip--active {
+    background: var(--accent-soft);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+}
+
+.envelope__meta {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.envelope__row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border-subtle);
+  font-size: var(--fs-xs);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  dt {
+    color: var(--text-muted);
+    font-family: var(--ff-mono);
+    font-weight: var(--fw-medium);
+  }
+
+  dd {
+    color: var(--text-primary);
+    font-family: var(--ff-mono);
+    overflow-wrap: anywhere;
+  }
+}
+
+.envelope__placeholder {
+  color: var(--text-muted) !important;
+}
+
+.envelope__body {
+  padding: var(--space-5);
+  min-height: 152px;
+  flex: 1;
+}
+
+.envelope__message {
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.envelope__empty {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  font-style: italic;
+}
+
+.envelope__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+}

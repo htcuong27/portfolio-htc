@@ -1,0 +1,200 @@
+:host {
+  display: block;
+  height: 61px;
+}
+
+.masthead {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: var(--z-nav);
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  isolation: isolate;
+}
+
+.masthead__inner {
+  max-width: 1360px;
+  min-height: 60px;
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+
+  &:hover .brand__mark {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+}
+
+.brand__mark {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-elevated);
+  color: var(--text-strong);
+  font: var(--fw-semibold) var(--fs-xs) var(--ff-mono);
+  letter-spacing: 0.06em;
+}
+
+.brand__name,
+.chapter-nav,
+.cmd-trigger__text {
+  display: none;
+}
+
+.brand__name {
+  color: var(--text-strong);
+  font: var(--fw-semibold) var(--fs-sm) var(--ff-sans);
+}
+
+.chapter-nav__list,
+.masthead__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chapter-link,
+.mobile-dock__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font: var(--fw-medium) var(--fs-sm) var(--ff-sans);
+  white-space: nowrap;
+  transition: color var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast);
+
+  &:hover {
+    color: var(--text-strong);
+    background: var(--surface-chip);
+  }
+
+  &.is-active {
+    color: var(--accent-primary);
+    background: var(--accent-soft);
+    border-color: var(--border-accent);
+    font-weight: var(--fw-semibold);
+  }
+}
+
+.chapter-badge {
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-elevated);
+  font: var(--fw-medium) var(--fs-xs) / 1.1 var(--ff-mono);
+}
+
+.is-active .chapter-badge {
+  border-color: var(--border-accent);
+  color: var(--accent-primary);
+}
+
+.telemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 9px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-panel);
+  color: var(--text-secondary);
+  font: var(--fs-xs) var(--ff-mono);
+  white-space: nowrap;
+}
+
+.telemetry__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-success);
+}
+
+.cmd-trigger,
+.theme-trigger {
+  min-height: 36px;
+  height: 36px;
+  padding: 0 9px;
+}
+
+.theme-trigger {
+  width: 36px;
+  padding: 0;
+}
+
+.tool-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.mobile-dock {
+  position: fixed;
+  inset: auto var(--space-3) max(12px, env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-nav);
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 4px;
+}
+
+.mobile-dock__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.mobile-dock__link {
+  display: flex;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 560px) {
+  .brand__name,
+  .cmd-trigger__text {
+    display: inline;
+  }
+}
+
+@media (min-width: 768px) {
+  .masthead__inner {
+    padding-inline: var(--space-6);
+  }
+  .chapter-nav {
+    display: block;
+  }
+  .mobile-dock {
+    display: none;
+  }
+}
+
+@media (min-width: 1360px) {
+  .masthead__inner {
+    border-inline: 1px solid var(--border-subtle);
+  }
+}

@@ -1,0 +1,811 @@
+<div class="pdf-studio">
+  <header class="studio-header arch-slab">
+    <div class="studio-header__top">
+      <div class="studio-header__info">
+        <h1 class="studio-title">
+          Resume PDF <span class="editorial-italic">Studio</span>
+        </h1>
+        <div class="studio-meta">
+          <span
+            class="arch-chip arch-chip--mono status-pill"
+            [class.arch-chip--active]="hasUnsavedChanges()"
+          >
+            <span
+              class="status-dot"
+              [class.is-dirty]="hasUnsavedChanges()"
+              aria-hidden="true"
+            ></span>
+            @if (hasUnsavedChanges()) {
+              Unsaved changes
+            } @else if (isCustomized()) {
+              Synced &amp; live
+            } @else {
+              Synced with data.json
+            }
+          </span>
+          <span class="arch-chip arch-chip--mono tabular-nums">
+            {{ draftDoc().experiences.length }} orgs · {{ includedProjectCount() }} projects
+          </span>
+          <span class="arch-chip arch-chip--mono">
+            Target: {{ saveTargetLabel() }}
+          </span>
+        </div>
+      </div>
+
+      <div class="studio-actions">
+        <button
+          type="button"
+          class="arch-btn arch-btn--primary"
+          (click)="openSavePinDialog()"
+        >
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+            <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+            <path d="M5.75 7V5.25a2.25 2.25 0 1 1 4.5 0V7" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+          <span>Save to Server</span>
+        </button>
+
+        <button
+          type="button"
+          class="arch-btn"
+          [disabled]="isGenerating()"
+          (click)="onOpenFullPdfPreview()"
+        >
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+            <path
+              d="M1.75 8s2.4-4.25 6.25-4.25S14.25 8 14.25 8s-2.4 4.25-6.25 4.25S1.75 8 1.75 8Z"
+              stroke="currentColor"
+              stroke-width="1.4"
+            />
+            <circle cx="8" cy="8" r="1.8" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+          <span>{{ isGenerating() ? 'Rendering...' : 'View Full PDF' }}</span>
+        </button>
+
+        <button
+          type="button"
+          class="arch-btn arch-btn--ghost"
+          [disabled]="isGenerating()"
+          (click)="onDownloadPdf()"
+        >
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+            <path
+              d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M3 13.25H13"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Download</span>
+        </button>
+
+        <button
+          type="button"
+          class="arch-btn arch-btn--ghost"
+          [disabled]="!isCustomized() && !hasUnsavedChanges()"
+          (click)="onResetToPortfolio()"
+        >
+          Reset
+        </button>
+
+        <button type="button" class="arch-btn arch-btn--ghost" (click)="onExportJson()">
+          Export
+        </button>
+
+        <label class="arch-btn arch-btn--ghost import-label">
+          <span>Import</span>
+          <input
+            type="file"
+            accept="application/json,.json"
+            class="sr-only"
+            (change)="onImportJson($event)"
+          />
+        </label>
+      </div>
+    </div>
+
+    @if (statusMessage()) {
+      <p class="studio-status" role="status" aria-live="polite">
+        {{ statusMessage() }}
+      </p>
+    }
+  </header>
+
+  <div class="studio-workspace">
+    <section class="studio-editor arch-slab" aria-label="Resume PDF editor controls">
+      <nav class="studio-tabs" role="tablist" aria-label="Editor sections">
+        <button
+          type="button"
+          role="tab"
+          class="arch-chip"
+          [class.arch-chip--active]="activeTab() === 'experience'"
+          [attr.aria-selected]="activeTab() === 'experience'"
+          (click)="setTab('experience')"
+        >
+          <span>Experience</span>
+          <span class="tab-badge tabular-nums">{{ draftDoc().experiences.length }}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="arch-chip"
+          [class.arch-chip--active]="activeTab() === 'profile'"
+          [attr.aria-selected]="activeTab() === 'profile'"
+          (click)="setTab('profile')"
+        >
+          Profile &amp; Summary
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="arch-chip"
+          [class.arch-chip--active]="activeTab() === 'skills'"
+          [attr.aria-selected]="activeTab() === 'skills'"
+          (click)="setTab('skills')"
+        >
+          <span>Skills &amp; Edu</span>
+          <span class="tab-badge tabular-nums">{{ draftDoc().coreSkills.length }}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="arch-chip"
+          [class.arch-chip--active]="activeTab() === 'document'"
+          [attr.aria-selected]="activeTab() === 'document'"
+          (click)="setTab('document')"
+        >
+          Layout &amp; Sections
+        </button>
+      </nav>
+
+      @if (activeTab() === 'profile') {
+        <div class="editor-panel">
+          <div class="field-grid">
+            <label class="field">
+              <span>Full Name</span>
+              <input
+                type="text"
+                class="field-input"
+                [value]="draftDoc().header.name"
+                (input)="onHeaderFieldInput('name', $event)"
+              />
+            </label>
+            <label class="field">
+              <span>Professional Title</span>
+              <input
+                type="text"
+                class="field-input"
+                [value]="draftDoc().header.title"
+                (input)="onHeaderFieldInput('title', $event)"
+              />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input
+                type="email"
+                class="field-input"
+                [value]="draftDoc().header.email"
+                (input)="onHeaderFieldInput('email', $event)"
+              />
+            </label>
+            <label class="field">
+              <span>Phone</span>
+              <input
+                type="tel"
+                class="field-input"
+                [value]="draftDoc().header.phone"
+                (input)="onHeaderFieldInput('phone', $event)"
+              />
+            </label>
+            <label class="field">
+              <span>Location</span>
+              <input
+                type="text"
+                class="field-input"
+                [value]="draftDoc().header.location"
+                (input)="onHeaderFieldInput('location', $event)"
+              />
+            </label>
+            <label class="field">
+              <span>LinkedIn URL</span>
+              <input
+                type="url"
+                class="field-input"
+                [value]="draftDoc().header.linkedin"
+                (input)="onHeaderFieldInput('linkedin', $event)"
+              />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Website / Portfolio URL (optional)</span>
+            <input
+              type="url"
+              class="field-input"
+              placeholder="https://your-portfolio.dev"
+              [value]="draftDoc().header.website"
+              (input)="onHeaderFieldInput('website', $event)"
+            />
+          </label>
+
+          <label class="field">
+            <span>Professional Summary</span>
+            <textarea
+              rows="4"
+              class="field-textarea"
+              [value]="draftDoc().summary"
+              (input)="onSummaryInput($event)"
+            ></textarea>
+          </label>
+        </div>
+      }
+
+      @if (activeTab() === 'experience') {
+        <div class="editor-panel" cdkDropListGroup>
+          <div class="sub-group__head">
+            <h2 class="sub-group__title">Work Experience</h2>
+            <button type="button" class="arch-btn arch-btn--ghost btn-sm" (click)="addExperience()">
+              + Add Experience
+            </button>
+          </div>
+
+          <div
+            class="dnd-list"
+            cdkDropList
+            cdkDropListLockAxis="y"
+            (cdkDropListDropped)="onDropExperience($event)"
+          >
+            @for (exp of draftDoc().experiences; track exp.id; let expIdx = $index; let expLast = $last) {
+              <details class="exp-card" cdkDrag [open]="expIdx === 0">
+                <summary class="exp-card__summary">
+                  <div class="row-actions">
+                    <span
+                      class="drag-handle"
+                      cdkDragHandle
+                      title="Drag to reorder company"
+                      aria-label="Drag to reorder company"
+                      (click)="$event.stopPropagation()"
+                    >⋮⋮</span>
+                    <label class="toggle-check" (click)="$event.stopPropagation()">
+                      <input
+                        type="checkbox"
+                        [checked]="exp.included"
+                        (change)="toggleExperience(exp.id)"
+                      />
+                      <strong>{{ exp.company || 'Untitled Company' }}</strong>
+                    </label>
+                    <span class="arch-chip arch-chip--mono tabular-nums">
+                      {{ exp.projects.length }}
+                    </span>
+                  </div>
+                  <div class="row-actions" (click)="$event.stopPropagation()">
+                    <span class="exp-card__meta">{{ exp.period }}</span>
+                    <button
+                      type="button"
+                      class="arch-btn arch-btn--ghost btn-icon-sm"
+                      aria-label="Move experience up"
+                      [disabled]="expIdx === 0"
+                      (click)="moveExperience(expIdx, -1)"
+                    >↑</button>
+                    <button
+                      type="button"
+                      class="arch-btn arch-btn--ghost btn-icon-sm"
+                      aria-label="Move experience down"
+                      [disabled]="expLast"
+                      (click)="moveExperience(expIdx, 1)"
+                    >↓</button>
+                    <button
+                      type="button"
+                      class="arch-btn arch-btn--ghost btn-sm btn-danger"
+                      aria-label="Delete experience"
+                      (click)="deleteExperience(exp.id)"
+                    >Delete</button>
+                  </div>
+                </summary>
+
+                <div class="exp-card__body">
+                  <div class="field-grid">
+                    <label class="field">
+                      <span>Company</span>
+                      <input
+                        type="text"
+                        class="field-input"
+                        [value]="exp.company"
+                        (input)="onExperienceFieldInput(exp.id, 'company', $event)"
+                      />
+                    </label>
+                    <label class="field">
+                      <span>Position</span>
+                      <input
+                        type="text"
+                        class="field-input"
+                        [value]="exp.position"
+                        (input)="onExperienceFieldInput(exp.id, 'position', $event)"
+                      />
+                    </label>
+                    <label class="field">
+                      <span>Period</span>
+                      <input
+                        type="text"
+                        class="field-input"
+                        [value]="exp.period"
+                        (input)="onExperienceFieldInput(exp.id, 'period', $event)"
+                      />
+                    </label>
+                  </div>
+
+                  <div class="sub-group__head">
+                    <span class="field">Projects (drag to reorder or move across companies)</span>
+                    <button
+                      type="button"
+                      class="arch-btn arch-btn--ghost btn-sm"
+                      (click)="addProject(exp.id)"
+                    >
+                      + Add Project
+                    </button>
+                  </div>
+
+                  <div
+                    class="projects-stack dnd-drop-zone"
+                    cdkDropList
+                    [cdkDropListData]="exp.id"
+                    (cdkDropListDropped)="onDropProject($event, exp.id)"
+                  >
+                    @for (proj of exp.projects; track proj.id; let pIdx = $index; let pLast = $last) {
+                      <div class="project-card" cdkDrag [class.is-excluded]="!proj.included">
+                        <div class="project-card__head">
+                          <div class="row-actions">
+                            <span
+                              class="drag-handle"
+                              cdkDragHandle
+                              title="Drag project"
+                              aria-label="Drag project"
+                            >⋮⋮</span>
+                            <label class="toggle-check">
+                              <input
+                                type="checkbox"
+                                [checked]="proj.included"
+                                (change)="toggleProject(exp.id, proj.id)"
+                              />
+                              <strong>{{ proj.title || 'Untitled Project' }}</strong>
+                            </label>
+                          </div>
+                          <div class="row-actions">
+                            @if (proj.domain) {
+                              <span class="project-card__domain">{{ proj.domain }}</span>
+                            }
+                            <button
+                              type="button"
+                              class="arch-btn arch-btn--ghost btn-icon-sm"
+                              aria-label="Move project up"
+                              [disabled]="pIdx === 0"
+                              (click)="moveProject(exp.id, pIdx, -1)"
+                            >↑</button>
+                            <button
+                              type="button"
+                              class="arch-btn arch-btn--ghost btn-icon-sm"
+                              aria-label="Move project down"
+                              [disabled]="pLast"
+                              (click)="moveProject(exp.id, pIdx, 1)"
+                            >↓</button>
+                            <button
+                              type="button"
+                              class="arch-btn arch-btn--ghost btn-sm btn-danger"
+                              aria-label="Delete project"
+                              (click)="deleteProject(exp.id, proj.id)"
+                            >Delete</button>
+                          </div>
+                        </div>
+
+                        @if (proj.included) {
+                          <div class="field-grid">
+                            <label class="field">
+                              <span>Project Title</span>
+                              <input
+                                type="text"
+                                class="field-input"
+                                [value]="proj.title"
+                                (input)="onProjectFieldInput(exp.id, proj.id, 'title', $event)"
+                              />
+                            </label>
+                            <label class="field">
+                              <span>Domain</span>
+                              <input
+                                type="text"
+                                class="field-input"
+                                [value]="proj.domain"
+                                (input)="onProjectFieldInput(exp.id, proj.id, 'domain', $event)"
+                              />
+                            </label>
+                          </div>
+
+                          <label class="field">
+                            <span>Summary</span>
+                            <input
+                              type="text"
+                              class="field-input"
+                              [value]="proj.summary"
+                              (input)="onProjectFieldInput(exp.id, proj.id, 'summary', $event)"
+                            />
+                          </label>
+
+                          <div class="sub-group__head">
+                            <span class="field">Bullet Highlights</span>
+                            <button
+                              type="button"
+                              class="arch-btn arch-btn--ghost btn-sm"
+                              (click)="addHighlight(exp.id, proj.id)"
+                            >+ Add Bullet</button>
+                          </div>
+
+                          <div
+                            class="dnd-list"
+                            cdkDropList
+                            cdkDropListLockAxis="y"
+                            (cdkDropListDropped)="onDropHighlight($event, exp.id, proj.id)"
+                          >
+                            @for (bullet of proj.highlights; track $index) {
+                              <div class="dnd-row" cdkDrag>
+                                <span class="drag-handle" cdkDragHandle title="Drag bullet">⋮⋮</span>
+                                <input
+                                  type="text"
+                                  class="field-input"
+                                  placeholder="Achievement or responsibility..."
+                                  [value]="bullet"
+                                  (input)="onHighlightItemInput(exp.id, proj.id, $index, $event)"
+                                />
+                                <button
+                                  type="button"
+                                  class="arch-btn arch-btn--ghost btn-sm btn-danger"
+                                  aria-label="Delete bullet"
+                                  (click)="deleteHighlight(exp.id, proj.id, $index)"
+                                >×</button>
+                              </div>
+                            }
+                          </div>
+
+                          <label class="field">
+                            <span>Tech Stack (comma separated)</span>
+                            <input
+                              type="text"
+                              class="field-input"
+                              [value]="proj.techs.join(', ')"
+                              (input)="onProjectTechsInput(exp.id, proj.id, $event)"
+                            />
+                          </label>
+                        }
+                      </div>
+                    }
+                    @if (exp.projects.length === 0) {
+                      <p class="empty-drop-hint">Drop a project here or click + Add Project.</p>
+                    }
+                  </div>
+                </div>
+              </details>
+            }
+          </div>
+        </div>
+      }
+
+      @if (activeTab() === 'skills') {
+        <div class="editor-panel">
+          <div class="sub-group__head">
+            <h2 class="sub-group__title">Core Technologies</h2>
+            <button type="button" class="arch-btn arch-btn--ghost btn-sm" (click)="addSkill('coreSkills')">
+              + Add Skill
+            </button>
+          </div>
+          <div
+            class="dnd-list"
+            cdkDropList
+            cdkDropListLockAxis="y"
+            (cdkDropListDropped)="onDropSkill($event, 'coreSkills')"
+          >
+            @for (skill of draftDoc().coreSkills; track $index) {
+              <div class="dnd-row" cdkDrag>
+                <span class="drag-handle" cdkDragHandle title="Drag skill">⋮⋮</span>
+                <input
+                  type="text"
+                  class="field-input"
+                  placeholder="Technology name..."
+                  [value]="skill"
+                  (input)="onSkillItemInput('coreSkills', $index, $event)"
+                />
+                <button
+                  type="button"
+                  class="arch-btn arch-btn--ghost btn-sm btn-danger"
+                  aria-label="Delete core skill"
+                  (click)="removeSkill('coreSkills', $index)"
+                >×</button>
+              </div>
+            }
+          </div>
+
+          <div class="sub-group">
+            <div class="sub-group__head">
+              <h2 class="sub-group__title">Soft Skills</h2>
+              <button type="button" class="arch-btn arch-btn--ghost btn-sm" (click)="addSkill('softSkills')">
+                + Add Skill
+              </button>
+            </div>
+            <div
+              class="dnd-list"
+              cdkDropList
+              cdkDropListLockAxis="y"
+              (cdkDropListDropped)="onDropSkill($event, 'softSkills')"
+            >
+              @for (skill of draftDoc().softSkills; track $index) {
+                <div class="dnd-row" cdkDrag>
+                  <span class="drag-handle" cdkDragHandle title="Drag skill">⋮⋮</span>
+                  <input
+                    type="text"
+                    class="field-input"
+                    placeholder="Soft skill..."
+                    [value]="skill"
+                    (input)="onSkillItemInput('softSkills', $index, $event)"
+                  />
+                  <button
+                    type="button"
+                    class="arch-btn arch-btn--ghost btn-sm btn-danger"
+                    aria-label="Delete soft skill"
+                    (click)="removeSkill('softSkills', $index)"
+                  >×</button>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="sub-group">
+            <div class="sub-group__head">
+              <h2 class="sub-group__title">Education</h2>
+              <button type="button" class="arch-btn arch-btn--ghost btn-sm" (click)="addEducation()">
+                + Add Education
+              </button>
+            </div>
+
+            <div
+              class="dnd-list"
+              cdkDropList
+              cdkDropListLockAxis="y"
+              (cdkDropListDropped)="onDropEducation($event)"
+            >
+              @for (edu of draftDoc().educations; track edu.id) {
+                <div class="project-card" cdkDrag [class.is-excluded]="!edu.included">
+                  <div class="project-card__head">
+                    <div class="row-actions">
+                      <span class="drag-handle" cdkDragHandle title="Drag education">⋮⋮</span>
+                      <label class="toggle-check">
+                        <input
+                          type="checkbox"
+                          [checked]="edu.included"
+                          (change)="toggleEducation(edu.id)"
+                        />
+                        <strong>{{ edu.title || 'Untitled Education' }}</strong>
+                      </label>
+                    </div>
+                    <button
+                      type="button"
+                      class="arch-btn arch-btn--ghost btn-sm btn-danger"
+                      aria-label="Delete education"
+                      (click)="deleteEducation(edu.id)"
+                    >Delete</button>
+                  </div>
+                  @if (edu.included) {
+                    <div class="field-grid">
+                      <label class="field">
+                        <span>Degree / Title</span>
+                        <input
+                          type="text"
+                          class="field-input"
+                          [value]="edu.title"
+                          (input)="onEducationFieldInput(edu.id, 'title', $event)"
+                        />
+                      </label>
+                      <label class="field">
+                        <span>Institution</span>
+                        <input
+                          type="text"
+                          class="field-input"
+                          [value]="edu.institution"
+                          (input)="onEducationFieldInput(edu.id, 'institution', $event)"
+                        />
+                      </label>
+                      <label class="field">
+                        <span>Period</span>
+                        <input
+                          type="text"
+                          class="field-input"
+                          [value]="edu.period"
+                          (input)="onEducationFieldInput(edu.id, 'period', $event)"
+                        />
+                      </label>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="sub-group">
+            <div class="sub-group__head">
+              <h2 class="sub-group__title">Languages</h2>
+              <button type="button" class="arch-btn arch-btn--ghost btn-sm" (click)="addLanguage()">
+                + Add Language
+              </button>
+            </div>
+
+            <div
+              class="dnd-list"
+              cdkDropList
+              cdkDropListLockAxis="y"
+              (cdkDropListDropped)="onDropLanguage($event)"
+            >
+              @for (lang of draftDoc().languages; track $index) {
+                <div class="lang-row" cdkDrag>
+                  <span class="drag-handle" cdkDragHandle title="Drag language">⋮⋮</span>
+                  <input
+                    type="text"
+                    class="field-input"
+                    placeholder="Language"
+                    [value]="lang.name"
+                    (input)="onLanguageInput($index, 'name', $event)"
+                  />
+                  <input
+                    type="text"
+                    class="field-input"
+                    placeholder="Level"
+                    [value]="lang.level"
+                    (input)="onLanguageInput($index, 'level', $event)"
+                  />
+                  <button
+                    type="button"
+                    class="arch-btn arch-btn--ghost btn-sm btn-danger"
+                    aria-label="Remove language"
+                    (click)="removeLanguage($index)"
+                  >×</button>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (activeTab() === 'document') {
+        <div class="editor-panel">
+          <label class="field">
+            <span>Downloaded PDF File Name</span>
+            <input
+              type="text"
+              class="field-input"
+              [value]="draftDoc().fileName"
+              (input)="onFileNameInput($event)"
+            />
+          </label>
+
+          <div class="field">
+            <span>Accent Palette</span>
+            <div class="pill-row">
+              @for (item of accents; track item.id) {
+                <button
+                  type="button"
+                  class="arch-chip"
+                  [class.arch-chip--active]="draftDoc().accent === item.id"
+                  (click)="setAccent(item.id)"
+                >
+                  <span class="swatch" [style.background]="item.hex" aria-hidden="true"></span>
+                  <span>{{ item.label }}</span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Layout Density</span>
+            <div class="pill-row">
+              <button
+                type="button"
+                class="arch-chip"
+                [class.arch-chip--active]="draftDoc().density === 'comfortable'"
+                (click)="setDensity('comfortable')"
+              >Comfortable</button>
+              <button
+                type="button"
+                class="arch-chip"
+                [class.arch-chip--active]="draftDoc().density === 'compact'"
+                (click)="setDensity('compact')"
+              >Compact</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Visible Sections</span>
+            <div class="toggle-grid">
+              <label class="toggle-check">
+                <input type="checkbox" [checked]="draftDoc().showSummary" (change)="toggleSectionFlag('showSummary')" />
+                <span>Professional Summary</span>
+              </label>
+              <label class="toggle-check">
+                <input type="checkbox" [checked]="draftDoc().showTechStack" (change)="toggleSectionFlag('showTechStack')" />
+                <span>Project Tech Stack</span>
+              </label>
+              <label class="toggle-check">
+                <input type="checkbox" [checked]="draftDoc().showSoftSkills" (change)="toggleSectionFlag('showSoftSkills')" />
+                <span>Soft Skills</span>
+              </label>
+              <label class="toggle-check">
+                <input type="checkbox" [checked]="draftDoc().showEducation" (change)="toggleSectionFlag('showEducation')" />
+                <span>Education</span>
+              </label>
+              <label class="toggle-check">
+                <input type="checkbox" [checked]="draftDoc().showLanguages" (change)="toggleSectionFlag('showLanguages')" />
+                <span>Languages</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      }
+    </section>
+
+    <aside class="studio-preview" aria-label="Live PDF preview">
+      <div class="studio-preview__sticky">
+        <div class="studio-preview__label">
+          <span>Live A4 Drafting Preview</span>
+          <div class="row-actions">
+            <span class="font-mono">{{ draftDoc().fileName }}</span>
+            <button
+              type="button"
+              class="arch-btn arch-btn--ghost btn-sm"
+              [disabled]="isGenerating()"
+              (click)="onOpenFullPdfPreview()"
+            >
+              Full PDF
+            </button>
+          </div>
+        </div>
+        <div class="preview-stage">
+          <app-pdf-preview [doc]="draftDoc()" />
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<app-pin-vault-dialog
+  [saving]="isSaving()"
+  [externalError]="saveError()"
+  [targetLabel]="saveTargetLabel()"
+  (verified)="onPinVerified($event)"
+/>
+
+<dialog
+  #pdfDialog
+  class="studio-dialog pdf-dialog"
+  aria-labelledby="pdf-dialog-title"
+  (close)="handlePdfDialogClose()"
+>
+  <div class="pdf-dialog__head">
+    <h2 id="pdf-dialog-title" class="sub-group__title">
+      Full PDF Preview — <span class="font-mono">{{ draftDoc().fileName }}</span>
+    </h2>
+    <div class="row-actions">
+      <button type="button" class="arch-btn arch-btn--ghost btn-sm" (click)="openFullPdfInNewTab()">
+        Open in New Tab
+      </button>
+      <button type="button" class="arch-btn arch-btn--primary btn-sm" (click)="onDownloadPdf()">
+        Download PDF
+      </button>
+      <button type="button" class="arch-btn arch-btn--ghost btn-sm" (click)="closeFullPdfPreview()">
+        Close
+      </button>
+    </div>
+  </div>
+
+  @if (fullPdfUrl()) {
+    <iframe
+      class="pdf-dialog__frame"
+      [src]="fullPdfUrl()"
+      title="Full Resume PDF Preview"
+    ></iframe>
+  }
+</dialog>

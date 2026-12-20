@@ -1,0 +1,76 @@
+@use 'variables';
+
+.competency-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.competency-slab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.competency-slab__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.competency-slab__note {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+}
+
+.skill-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.core-skill-btn {
+  padding: 6px 12px;
+  font-size: var(--fs-sm);
+
+  &.arch-chip--active .core-skill-btn__badge {
+    background: var(--accent-solid);
+    color: var(--accent-on-solid);
+  }
+}
+
+.core-skill-btn__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+}
+
+.core-skill-static {
+  padding: 6px 13px;
+  font-size: var(--fs-sm);
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+}
+
+.soft-skill-tag {
+  padding: 6px 13px;
+  font-size: var(--fs-sm);
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+}
+
+@media (min-width: variables.$tablet) {
+  .competency-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}

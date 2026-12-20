@@ -1,0 +1,55 @@
+<div class="identity-head">
+  <figure class="portrait-frame">
+    <img
+      [src]="personalInfo().avatar"
+      [alt]="'Portrait of ' + personalInfo().name"
+      width="88"
+      height="88"
+      decoding="async"
+    />
+  </figure>
+
+  <div class="identity-meta">
+    <p class="identity-name">{{ personalInfo().name }}</p>
+    <p class="identity-role">{{ personalInfo().title }}</p>
+    @if (currentCompany()) {
+      <p class="identity-org">
+        <span class="org-company">
+          <span class="org-dot" aria-hidden="true"></span>
+          <span>{{ currentCompany() }}</span>
+        </span>
+        @if (currentPeriod()) {
+          <span class="org-period tabular-nums">{{ currentPeriod() }}</span>
+        }
+      </p>
+    }
+  </div>
+
+  @if (!isDesktop()) {
+    <button
+      type="button"
+      class="dossier-toggle arch-btn arch-btn--ghost"
+      [attr.aria-expanded]="isOpen()"
+      aria-controls="sidebar-contacts"
+      [attr.aria-label]="isOpen() ? 'Collapse studio dossier' : 'Expand studio dossier'"
+      (click)="toggleContacts.emit()"
+    >
+      <span class="dossier-toggle__label">{{ isOpen() ? 'Close' : 'Dossier' }}</span>
+      <svg
+        class="dossier-toggle__chevron"
+        [class.is-open]="isOpen()"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M4 6L8 10L12 6"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  }
+</div>

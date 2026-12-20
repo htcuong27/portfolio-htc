@@ -1,0 +1,16 @@
+<div class="section-bar">
+  <div class="section-bar__heading">
+    <h2 class="section-bar__title" [attr.id]="headingId() || null">
+      {{ title() }}
+      @if (accent()) {
+        <span class="editorial-italic">{{ accent() }}</span>
+      }
+    </h2>
+    @if (meta()) {
+      <span class="section-bar__meta tabular-nums">{{ meta() }}</span>
+    }
+  </div>
+  <div class="section-bar__actions">
+    <ng-content />
+  </div>
+</div>

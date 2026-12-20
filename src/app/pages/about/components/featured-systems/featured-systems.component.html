@@ -1,0 +1,71 @@
+@if (spotlightSystems().length > 0) {
+  <section class="systems-stage" aria-labelledby="featured-systems-heading">
+    <header class="stage-header">
+      <div class="stage-heading-group">
+        <h2 id="featured-systems-heading" class="stage-title">
+          Selected <span class="editorial-italic">Production</span> Systems
+        </h2>
+        <p class="stage-subtitle tabular-nums">
+          Inspecting {{ spotlightSystems().length }} flagship specifications of {{ totalSystems() }} shipped builds across fintech, commerce, 3D &amp; enterprise analytics.
+        </p>
+      </div>
+
+      <a [routerLink]="['/resume']" class="stage-archive-link font-mono">
+        <span>Full archive (<span class="tabular-nums">{{ totalSystems() }}</span>)</span>
+        <svg class="inline-arrow" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" />
+        </svg>
+      </a>
+    </header>
+
+    <div class="stage-frame arch-slab">
+      <div
+        class="selector-rail"
+        role="tablist"
+        aria-label="Featured production systems"
+      >
+        @for (item of spotlightSystems(); track item.title; let i = $index) {
+          <button
+            #tabBtn
+            type="button"
+            role="tab"
+            class="selector-btn"
+            [class.is-active]="i === selectedIndex()"
+            [id]="'system-tab-' + i"
+            [attr.aria-selected]="i === selectedIndex()"
+            aria-controls="system-blueprint-panel"
+            [attr.tabindex]="i === selectedIndex() ? 0 : -1"
+            (click)="selectSystem(i)"
+            (keydown)="onTabKeydown($event, i)"
+          >
+            <span class="selector-marker" aria-hidden="true">
+              <svg viewBox="0 0 12 12">
+                <circle cx="6" cy="6" r="2.2" />
+                @if (i === selectedIndex()) {
+                  <circle cx="6" cy="6" r="4.8" class="marker-ring" />
+                }
+              </svg>
+            </span>
+
+            <span class="selector-body">
+              <span class="selector-top">
+                <span class="selector-name">{{ item.title }}</span>
+                <span class="selector-idx font-mono tabular-nums">0{{ i + 1 }}</span>
+              </span>
+              <span class="selector-meta font-mono tabular-nums">
+                {{ item.company }} · {{ item.techs.length }} stack
+              </span>
+            </span>
+          </button>
+        }
+      </div>
+
+      @if (activeSystem(); as active) {
+        <app-system-blueprint
+          [system]="active"
+          [tabId]="'system-tab-' + selectedIndex()"
+        />
+      }
+    </div>
+  </section>
+}

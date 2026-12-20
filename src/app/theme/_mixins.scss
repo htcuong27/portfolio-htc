@@ -1,0 +1,108 @@
+// =============================================================================
+// Reusable Design System Pattern Mixins — Kinetic Architectural Monograph
+// Usage: @use 'mixins';  (includePaths includes src/app/theme in angular.json)
+// Note: Elevation is always declared once (1px border OR shadow — never both).
+// =============================================================================
+
+/// Primary architectural surface container.
+@mixin surface-panel($padding: var(--space-6)) {
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: $padding;
+}
+
+/// Nested architectural specification slab inside a section or panel.
+@mixin inner-card($padding: var(--space-5)) {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: $padding;
+  transition:
+    border-color var(--motion-fast),
+    background-color var(--motion-fast),
+    transform var(--motion-fast);
+}
+
+/// Framed vermilion/terracotta accent icon box.
+@mixin icon-box($size: 40px, $radius: var(--radius-md), $font-size: 18px) {
+  width: $size;
+  height: $size;
+  border-radius: $radius;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-primary);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: $font-size;
+  flex-shrink: 0;
+}
+
+/// Vertical chronology ledger container & item with precision drafting hairline.
+@mixin timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  position: relative;
+  padding-left: 28px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 6px;
+    width: 1px;
+    background: var(--border-subtle);
+  }
+}
+
+@mixin timeline-item {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: -26px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    box-shadow: 0 0 0 4px var(--surface-panel);
+  }
+}
+
+/// Precision heading baseline rule.
+@mixin heading-accent-rule($width: 36px, $height: 2px) {
+  position: relative;
+  padding-bottom: var(--space-3);
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: $width;
+    height: $height;
+    background: var(--accent-primary);
+    border-radius: var(--radius-pill);
+  }
+}
+
+/// Structural metadata tag / chip.
+@mixin tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-chip);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+  white-space: nowrap;
+}

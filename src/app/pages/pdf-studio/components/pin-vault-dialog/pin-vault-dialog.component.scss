@@ -1,0 +1,224 @@
+.pin-vault {
+  width: min(390px, calc(100vw - 28px));
+  padding: var(--space-6);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+}
+
+.vault-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.vault-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-accent);
+  transition: background 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease;
+
+  &[data-state='success'] {
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--status-success);
+    border-color: var(--status-success);
+    transform: scale(1.06);
+  }
+
+  &[data-state='error'] {
+    background: rgba(248, 113, 113, 0.14);
+    color: var(--status-error);
+    border-color: var(--status-error);
+  }
+}
+
+.check-path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: pin-check-draw 280ms ease forwards;
+}
+
+.vault-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vault-title {
+  font-size: var(--fs-h3);
+  color: var(--text-strong);
+}
+
+.vault-sub {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+}
+
+.pin-slots {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 58px);
+  gap: var(--space-3);
+  cursor: text;
+
+  &.is-error {
+    animation: pin-shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+
+    .pin-cell {
+      border-color: var(--status-error);
+      background: rgba(248, 113, 113, 0.08);
+    }
+  }
+
+  &.is-success .pin-cell {
+    border-color: var(--status-success);
+    background: rgba(52, 211, 153, 0.08);
+
+    .pin-dot {
+      background: var(--status-success);
+    }
+  }
+}
+
+.pin-hidden-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: text;
+}
+
+.pin-cell {
+  height: 62px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--surface-elevated);
+  display: grid;
+  place-items: center;
+  transition: border-color 180ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease;
+
+  &.is-active {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  &.is-filled {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+}
+
+.pin-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: var(--text-strong);
+  animation: pin-dot-pop 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pin-caret {
+  width: 2px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--accent-primary);
+  animation: pin-caret-blink 1s step-end infinite;
+}
+
+.vault-feedback {
+  min-height: 20px;
+}
+
+.vault-msg {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+
+  &--err {
+    color: var(--status-error);
+    font-weight: var(--fw-medium);
+  }
+
+  &--ok,
+  &--saving {
+    color: var(--status-success);
+    font-weight: var(--fw-medium);
+  }
+}
+
+.keypad {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.key-btn {
+  min-height: 46px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-elevated);
+  color: var(--text-strong);
+  font-family: var(--ff-mono);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: background 140ms ease, transform 100ms ease, border-color 140ms ease;
+
+  &:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  &--muted {
+    font-family: var(--ff-sans);
+    font-size: var(--fs-xs);
+    color: var(--text-secondary);
+  }
+}
+
+.vault-footer {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+@keyframes pin-dot-pop {
+  0% { transform: scale(0.2); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pin-caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes pin-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+@keyframes pin-check-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-slots.is-error,
+  .pin-dot,
+  .pin-caret,
+  .check-path {
+    animation: none;
+  }
+  .check-path {
+    stroke-dashoffset: 0;
+  }
+}

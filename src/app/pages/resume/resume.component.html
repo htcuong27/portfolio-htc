@@ -1,0 +1,204 @@
+<div class="resume-dossier">
+  <header class="dossier-hero">
+    <div class="dossier-hero__top">
+      <div class="dossier-hero__copy">
+        <h1 class="dossier-hero__title">
+          Engineering Archive &amp; <span class="editorial-italic">Chronology</span>
+        </h1>
+        <p class="dossier-hero__lead">
+          Complete production record spanning enterprise telemetry, real-estate 3D web platforms, retail commerce, and financial transaction systems. Filter by keyword, organization, or technology stack.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="arch-btn arch-btn--primary dossier-hero__download"
+        [disabled]="isGeneratingPdf()"
+        (click)="onDownloadResumePdf()"
+      >
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+          <path
+            d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M3 13.25H13"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>{{ isGeneratingPdf() ? 'Generating PDF...' : 'Download PDF' }}</span>
+      </button>
+    </div>
+
+    <dl class="dossier-metrics">
+      <div class="dossier-metrics__cell">
+        <dt>Shipped Systems</dt>
+        <dd class="tabular-nums">{{ totalProjects() }}</dd>
+      </div>
+      <div class="dossier-metrics__cell">
+        <dt>Organizations</dt>
+        <dd class="tabular-nums">{{ companies().length }}</dd>
+      </div>
+      <div class="dossier-metrics__cell">
+        <dt>Core Technologies</dt>
+        <dd class="tabular-nums">{{ skills().core.length }}</dd>
+      </div>
+    </dl>
+  </header>
+
+  <search class="archive-toolbar arch-slab" aria-label="Filter engineering archive">
+    <div class="toolbar-controls">
+      <div class="toolbar-field toolbar-field--search">
+        <label class="toolbar-label" for="resume-search">Search specifications</label>
+        <div class="search-box">
+          <svg
+            class="search-box__icon"
+            viewBox="0 0 20 20"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="9" r="5.75" />
+            <path d="M13.25 13.25L17 17" />
+          </svg>
+          <input
+            id="resume-search"
+            name="q"
+            type="search"
+            class="search-box__input"
+            placeholder="Filter by system, responsibility, outcome, or stack..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            [value]="searchQuery()"
+            (input)="onSearchInput($event)"
+          />
+          @if (searchQuery()) {
+            <button
+              type="button"
+              class="search-box__clear"
+              aria-label="Clear search query"
+              (click)="clearSearch()"
+            >
+              Clear
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="toolbar-field toolbar-field--org">
+        <label class="toolbar-label" for="resume-org-select">Organization</label>
+        <select
+          id="resume-org-select"
+          name="organization"
+          class="arch-select"
+          [value]="selectedCompany()"
+          (change)="onCompanyChange($event)"
+        >
+          <option value="all">All Organizations ({{ totalProjects() }})</option>
+          @for (company of companies(); track company) {
+            <option [value]="company">{{ company }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="tech-pills" role="group" aria-label="Filter by technology">
+      <button
+        type="button"
+        class="arch-chip tech-pill"
+        [class.arch-chip--active]="!selectedTech()"
+        [attr.aria-pressed]="!selectedTech()"
+        (click)="selectAllTechs()"
+      >
+        <span>All</span>
+        <span class="tech-pill__count tabular-nums">{{ totalProjects() }}</span>
+      </button>
+
+      @for (pill of techPills(); track pill.key) {
+        <button
+          type="button"
+          class="arch-chip tech-pill"
+          [class.arch-chip--active]="isTechPillActive(pill.label)"
+          [attr.aria-pressed]="isTechPillActive(pill.label)"
+          (click)="toggleTech(pill.label)"
+        >
+          <span>{{ pill.label }}</span>
+          <span class="tech-pill__count tabular-nums">{{ pill.count }}</span>
+        </button>
+      }
+    </div>
+
+    @if (hasActiveFilters()) {
+      <div class="toolbar-status" role="status" aria-live="polite">
+        <div class="toolbar-status__summary">
+          <span class="tabular-nums">
+            Showing <strong>{{ visibleProjects() }}</strong> of {{ totalProjects() }} archived systems
+          </span>
+          @if (highlightedProject()) {
+            <button
+              type="button"
+              class="arch-chip arch-chip--active spotlight-tag"
+              title="Clear focused project highlight"
+              (click)="clearProjectSpotlight()"
+            >
+              <span>Focused: {{ highlightedProject() }}</span>
+              <svg
+                viewBox="0 0 12 12"
+                width="12"
+                height="12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M3 3L9 9M9 3L3 9" />
+              </svg>
+            </button>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="arch-btn arch-btn--ghost reset-btn"
+          (click)="resetAllFilters()"
+        >
+          Reset filters
+        </button>
+      </div>
+    }
+  </search>
+
+  <app-experience-section
+    [groups]="filteredGroups()"
+    [totalProjects]="totalProjects()"
+    [visibleProjects]="visibleProjects()"
+    [activeTech]="selectedTech()"
+    [highlightedProject]="highlightedProject()"
+    [expandedMap]="expandedMap()"
+    [allExpanded]="allSpecsExpanded()"
+    [hasActiveFilters]="hasActiveFilters()"
+    (techToggle)="toggleTech($event)"
+    (projectExpandToggle)="toggleProjectExpand($event)"
+    (toggleAllSpecs)="toggleAllSpecs()"
+    (resetFilters)="resetAllFilters()"
+  />
+
+  <app-skills-section
+    [skills]="skills()"
+    [experiences]="experience()"
+    [activeTech]="selectedTech()"
+    (skillSelect)="onCoreSkillSelect($event)"
+  />
+
+  <app-education-section
+    [items]="education()"
+    [languages]="languages()"
+  />
+</div>

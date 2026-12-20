@@ -1,0 +1,46 @@
+@use 'mixins';
+
+.content-card {
+  @include mixins.inner-card(var(--space-6));
+  position: relative;
+}
+
+.testimonials-avatar-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(16px, -24px);
+  background: var(--surface-chip);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+
+  img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.testimonials-item-title {
+  margin-bottom: var(--space-2);
+  margin-left: 88px;
+  color: var(--text-strong);
+}
+
+.testimonials-text {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  display: -webkit-box;
+  line-clamp: 4;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-left: 88px;
+
+  p {
+    font-style: italic;
+  }
+}

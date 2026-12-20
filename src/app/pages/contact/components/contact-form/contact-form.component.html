@@ -1,0 +1,267 @@
+<section class="composer-section" aria-labelledby="contact-form-heading">
+  <header class="composer-head">
+    <h2 id="contact-form-heading" class="composer-head__title">
+      Message <span class="editorial-italic">Composer</span>
+    </h2>
+    <p class="composer-head__note">
+      Send a role brief, freelance inquiry, or project invitation directly to {{ recipientEmail() }}, with instant mailto and clipboard fallback.
+    </p>
+  </header>
+
+  <div class="visually-hidden" aria-live="polite">{{ liveAnnouncement() }}</div>
+
+  <div class="composer-stage">
+    <div class="composer-form-col arch-slab">
+      <form
+        [formGroup]="contactForm"
+        (ngSubmit)="onSubmit()"
+        aria-labelledby="contact-form-heading"
+        class="dispatch-form"
+        novalidate
+      >
+        <input
+          type="checkbox"
+          formControlName="botcheck"
+          class="visually-hidden"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="contact-full-name">
+              Full Name <span class="field-req" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="contact-full-name"
+              name="fullName"
+              type="text"
+              formControlName="fullName"
+              required
+              minlength="2"
+              placeholder="Your full name"
+              autocomplete="name"
+              enterkeyhint="next"
+              class="field-control"
+              [class.field-control--error]="isFieldInvalid('fullName')"
+              [attr.aria-invalid]="isFieldInvalid('fullName') ? 'true' : 'false'"
+              [attr.aria-describedby]="isFieldInvalid('fullName') ? 'contact-full-name-error' : null"
+              (blur)="onFieldBlur('fullName')"
+            />
+            @if (isFieldInvalid('fullName')) {
+              <p id="contact-full-name-error" class="field-error">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6.25" />
+                  <path d="M8 5V8.5M8 11H8.01" />
+                </svg>
+                <span>{{ getErrorMessage('fullName') }}</span>
+              </p>
+            }
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="contact-email">
+              Email Address <span class="field-req" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              formControlName="email"
+              required
+              placeholder="you@organization.com"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              class="field-control"
+              [class.field-control--error]="isFieldInvalid('email')"
+              [attr.aria-invalid]="isFieldInvalid('email') ? 'true' : 'false'"
+              [attr.aria-describedby]="isFieldInvalid('email') ? 'contact-email-error' : null"
+              (blur)="onFieldBlur('email')"
+            />
+            @if (isFieldInvalid('email')) {
+              <p id="contact-email-error" class="field-error">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6.25" />
+                  <path d="M8 5V8.5M8 11H8.01" />
+                </svg>
+                <span>{{ getErrorMessage('email') }}</span>
+              </p>
+            }
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="contact-topic">Collaboration Scope</label>
+          <select
+            id="contact-topic"
+            name="topic"
+            formControlName="topic"
+            class="arch-select"
+            [attr.aria-invalid]="'false'"
+          >
+            @for (scope of scopes; track scope) {
+              <option [value]="scope">{{ scope }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-bar">
+            <label class="field-label" for="contact-message">
+              Project / Role Brief <span class="field-req" aria-hidden="true">*</span>
+            </label>
+            <span id="contact-message-counter" class="field-counter tabular-nums">
+              {{ messageLength() }} chars · min 10
+            </span>
+          </div>
+          <textarea
+            id="contact-message"
+            name="message"
+            formControlName="message"
+            rows="5"
+            required
+            minlength="10"
+            placeholder="Outline role responsibilities, system architecture goals, timeline, or collaboration details..."
+            class="field-control field-textarea"
+            [class.field-control--error]="isFieldInvalid('message')"
+            [attr.aria-invalid]="isFieldInvalid('message') ? 'true' : 'false'"
+            [attr.aria-describedby]="messageAriaDescribedBy()"
+            (blur)="onFieldBlur('message')"
+          ></textarea>
+          @if (isFieldInvalid('message')) {
+            <p id="contact-message-error" class="field-error">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.25" />
+                <path d="M8 5V8.5M8 11H8.01" />
+              </svg>
+              <span>{{ getErrorMessage('message') }}</span>
+            </p>
+          }
+        </div>
+
+        @if (web3formsAccessKey()) {
+          <div class="field-group captcha-group">
+            <div #hcaptchaHost class="hcaptcha-host"></div>
+            @if (captchaError()) {
+              <p class="field-error" role="alert">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6.25" />
+                  <path d="M8 5V8.5M8 11H8.01" />
+                </svg>
+                <span>Please complete the hCaptcha verification before sending.</span>
+              </p>
+            }
+            @if (captchaLoadError()) {
+              <p class="field-error" role="alert">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6.25" />
+                  <path d="M8 5V8.5M8 11H8.01" />
+                </svg>
+                <span>Could not load hCaptcha. Check your connection or disable ad blockers, then retry.</span>
+              </p>
+            }
+          </div>
+        }
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="arch-btn arch-btn--primary submit-btn"
+            [disabled]="isSubmitting()"
+          >
+            <span>
+              @if (isSubmitting()) {
+                Sending Message...
+              } @else if (sendStatus() === 'sent') {
+                Send Another Copy
+              } @else if (dispatchedPayload()) {
+                Update &amp; Send Message
+              } @else {
+                Send Message
+              }
+            </span>
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 8H13M9 4L13 8L9 12" />
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      @if (dispatchedPayload(); as ready) {
+        <div
+          class="dispatch-ready"
+          [class.dispatch-ready--error]="sendStatus() === 'error'"
+          role="status"
+          aria-live="polite"
+        >
+          @if (sendStatus() === 'sent') {
+            <h3 class="dispatch-ready__title">Message Delivered</h3>
+            <p class="dispatch-ready__desc">
+              Your brief ({{ ready.subject }}) has been sent directly to {{ recipientEmail() }}. I'll reply to your email as soon as possible.
+            </p>
+            <div class="dispatch-ready__actions">
+              <button
+                type="button"
+                class="arch-btn arch-btn--ghost ready-action-secondary"
+                (click)="copyFormattedBrief()"
+              >
+                {{ briefCopied() ? 'Copied Formatted Brief' : 'Copy Sent Brief' }}
+              </button>
+              <button
+                type="button"
+                class="arch-btn arch-btn--ghost ready-action-secondary"
+                (click)="resetComposer()"
+              >
+                Compose New
+              </button>
+            </div>
+          } @else {
+            <h3 class="dispatch-ready__title">
+              {{ sendStatus() === 'error' ? 'Direct Delivery Unavailable' : 'Message Ready to Send' }}
+            </h3>
+            <p class="dispatch-ready__desc">
+              @if (sendStatus() === 'error') {
+                {{ sendErrorMessage() }}
+              } @else {
+                Direct email delivery is not configured yet. Launch your email client pre-populated with ({{ ready.subject }}) or copy the formatted brief to paste anywhere.
+              }
+            </p>
+            <div class="dispatch-ready__actions">
+              <a [href]="ready.mailtoUrl" class="arch-btn arch-btn--primary ready-action-primary">
+                Launch in Email Client
+              </a>
+              <button
+                type="button"
+                class="arch-btn arch-btn--ghost ready-action-secondary"
+                (click)="copyFormattedBrief()"
+              >
+                {{ briefCopied() ? 'Copied Formatted Brief' : 'Copy Formatted Brief' }}
+              </button>
+              <button
+                type="button"
+                class="arch-btn arch-btn--ghost ready-action-secondary"
+                (click)="resetComposer()"
+              >
+                Reset
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <app-dispatch-preview
+      [recipientName]="recipientName()"
+      [recipientEmail]="recipientEmail()"
+      [senderName]="formValues().fullName ?? ''"
+      [senderEmail]="formValues().email ?? ''"
+      [topic]="formValues().topic ?? 'Full-Time Engineering Role'"
+      [message]="formValues().message ?? ''"
+      [isReady]="isFormValid()"
+      [isDispatched]="dispatchedPayload() !== null"
+    />
+  </div>
+</section>

@@ -1,0 +1,101 @@
+<article
+  class="spec-card"
+  [class.spec-card--highlighted]="highlighted()"
+  [id]="cardId()"
+>
+  <header class="spec-card__header">
+    <div class="spec-card__top">
+      <div class="spec-card__identity">
+        <h4 class="spec-card__title">{{ project().title }}</h4>
+        @if (project().domain) {
+          <span class="arch-chip">{{ project().domain }}</span>
+        } @else {
+          <span class="arch-chip">{{ company() }}</span>
+        }
+        @if (highlighted()) {
+          <span class="arch-chip arch-chip--active">Focused System</span>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="spec-card__toggle arch-btn arch-btn--ghost"
+        [attr.aria-expanded]="expanded()"
+        [attr.aria-controls]="panelId()"
+        (click)="expandToggle.emit()"
+      >
+        <span class="spec-card__toggle-text tabular-nums">
+          {{ expanded() ? 'Hide specs' : 'View specs' }}
+        </span>
+        <svg
+          class="spec-card__chevron"
+          [class.spec-card__chevron--open]="expanded()"
+          viewBox="0 0 20 20"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5.5 7.75L10 12.25L14.5 7.75" />
+        </svg>
+      </button>
+    </div>
+
+    @if (project().summary) {
+      <p class="spec-card__summary">{{ project().summary }}</p>
+    }
+
+    @if (project().techs.length > 0) {
+      <div class="spec-card__techs" role="group" [attr.aria-label]="project().title + ' technology stack'">
+        @for (tech of project().techs; track tech) {
+          <button
+            type="button"
+            class="arch-chip arch-chip--mono spec-tech-btn"
+            [class.arch-chip--active]="isTechActive(tech)"
+            [attr.aria-pressed]="isTechActive(tech)"
+            [title]="'Filter archive by ' + displayTech(tech)"
+            (click)="onTechClick(tech)"
+          >
+            {{ displayTech(tech) }}
+          </button>
+        }
+      </div>
+    }
+  </header>
+
+  @if (expanded()) {
+    <div class="spec-card__body" [id]="panelId()">
+      @if (project().responsibilities.length > 0) {
+        <div class="spec-col">
+          <div class="spec-col__head">
+            <h5 class="spec-col__title">Engineering Responsibilities</h5>
+            <span class="spec-col__count tabular-nums">{{ project().responsibilities.length }}</span>
+          </div>
+          <ul class="spec-list">
+            @for (resp of project().responsibilities; track $index) {
+              <li>{{ resp }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      @if (project().achievements.length > 0) {
+        <div class="spec-col">
+          <div class="spec-col__head">
+            <h5 class="spec-col__title">Key Outcomes &amp; Achievements</h5>
+            <span class="spec-col__count tabular-nums">{{ project().achievements.length }}</span>
+          </div>
+          <ul class="spec-list">
+            @for (achieve of project().achievements; track $index) {
+              <li>{{ achieve }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  }
+</article>

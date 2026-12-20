@@ -1,0 +1,30 @@
+<div class="org-entry">
+  <div class="org-rail">
+    <h3 class="org-company">{{ item().company }}</h3>
+    <p class="org-role">{{ item().position }}</p>
+    <div class="org-meta">
+      <span class="org-period tabular-nums">{{ item().period }}</span>
+      <span class="org-count tabular-nums">
+        @if (totalOrgProjects() > item().projects.length) {
+          {{ item().projects.length }} / {{ totalOrgProjects() }} systems
+        } @else {
+          {{ item().projects.length }} {{ item().projects.length === 1 ? 'system' : 'systems' }}
+        }
+      </span>
+    </div>
+  </div>
+
+  <div class="org-projects">
+    @for (project of item().projects; track project.title) {
+      <app-project-details
+        [project]="project"
+        [company]="item().company"
+        [activeTech]="activeTech()"
+        [highlighted]="isHighlighted(project)"
+        [expanded]="isExpanded(project)"
+        (techToggle)="techToggle.emit($event)"
+        (expandToggle)="onToggleExpand(project)"
+      />
+    }
+  </div>
+</div>

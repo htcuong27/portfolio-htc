@@ -1,0 +1,45 @@
+<section class="map-plate arch-slab" aria-labelledby="contact-map-heading">
+  <header class="map-plate__bar">
+    <div class="map-plate__identity">
+      <h2 id="contact-map-heading" class="map-plate__title">
+        Base of <span class="editorial-italic">Operations</span>
+      </h2>
+      <span class="map-plate__coords tabular-nums">
+        {{ locationLabel() }} · 10.8231° N, 106.6297° E · UTC+7
+      </span>
+    </div>
+
+    <a
+      class="arch-btn arch-btn--ghost map-plate__link"
+      [href]="mapsExternalUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>Open in Google Maps</span>
+      <svg
+        viewBox="0 0 16 16"
+        width="14"
+        height="14"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 11L11 5M6.5 5H11V9.5" />
+      </svg>
+    </a>
+  </header>
+
+  <figure class="map-plate__frame">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d501726.54070584546!2d106.3655780929918!3d10.75461814738396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317529292e8d3dd1%3A0xf15f5aad773c112b!2zVGjDoG5oIHBo4buRIEjhu5MgQ2jDrSBNaW5oLCBI4buTIENow60gTWluaCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1758447275974!5m2!1svi!2s"
+      [title]="title()"
+      width="800"
+      height="320"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </figure>
+</section>

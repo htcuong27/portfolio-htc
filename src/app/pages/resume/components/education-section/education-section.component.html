@@ -1,0 +1,40 @@
+<section class="foundation-section" aria-labelledby="foundation-heading">
+  <app-timeline-header
+    headingId="foundation-heading"
+    title="Academic Foundation &"
+    accent="Languages"
+  />
+
+  <div class="foundation-grid">
+    <article class="foundation-slab arch-slab">
+      <h3 class="foundation-slab__heading">University Education</h3>
+      <ol class="edu-list">
+        @for (item of items(); track item.title + item.period) {
+          <li class="edu-item">
+            <div class="edu-item__top">
+              <h4 class="edu-item__school">{{ item.institution || item.title }}</h4>
+              <span class="edu-item__period tabular-nums">{{ item.period }}</span>
+            </div>
+            @if (item.institution ? item.title : item.description; as degree) {
+              <p class="edu-item__degree">{{ degree }}</p>
+            }
+          </li>
+        }
+      </ol>
+    </article>
+
+    @if (languages().length > 0) {
+      <article class="foundation-slab arch-slab">
+        <h3 class="foundation-slab__heading">Spoken Languages</h3>
+        <ul class="lang-ledger">
+          @for (lang of languages(); track lang.name) {
+            <li class="lang-ledger__row">
+              <span class="lang-ledger__name">{{ lang.name }}</span>
+              <span class="lang-ledger__level arch-chip arch-chip--mono">{{ lang.level }}</span>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

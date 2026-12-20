@@ -1,0 +1,165 @@
+<dialog
+  #dialogEl
+  class="cmd-dialog"
+  closedby="any"
+  aria-label="Command palette"
+  (close)="handleNativeClose()"
+  (pointerdown)="handlePointerDown($event)"
+  (pointerup)="handlePointerUp($event)"
+>
+  <div class="cmd-header">
+    <svg class="cmd-search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.5" />
+      <path d="M13.25 13.25L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+
+    <input
+      #searchInput
+      type="search"
+      class="cmd-input"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-controls="cmd-results-list"
+      [attr.aria-expanded]="isOpen()"
+      [attr.aria-activedescendant]="activeEntryId()"
+      aria-label="Search chapters, projects, skills, or actions"
+      placeholder="Jump to chapter, shipped project, technology, or action..."
+      autocomplete="off"
+      spellcheck="false"
+      [value]="query()"
+      (input)="onSearchInput($event)"
+      (keydown)="onInputKeydown($event)"
+    />
+
+    @if (query()) {
+      <button
+        type="button"
+        class="cmd-clear"
+        aria-label="Clear search query"
+        (click)="clearQuery()"
+      >
+        Clear
+      </button>
+    }
+
+    <button
+      type="button"
+      class="cmd-close"
+      aria-label="Close command palette"
+      (click)="close()"
+    >
+      <kbd>ESC</kbd>
+    </button>
+  </div>
+
+  @if (statusMessage()) {
+    <p class="cmd-status" role="status" aria-live="polite">{{ statusMessage() }}</p>
+  }
+
+  <div class="cmd-body" id="cmd-results-list" role="listbox" aria-label="Command results">
+    @if (groupedEntries().length === 0) {
+      <div class="cmd-empty">
+        <p class="cmd-empty__title">No matching index entries for "{{ query() }}"</p>
+        <button type="button" class="arch-btn arch-btn--ghost" (click)="clearQuery()">
+          Reset search query
+        </button>
+      </div>
+    } @else {
+      @for (group of groupedEntries(); track group.label) {
+        <div class="cmd-group">
+          <p class="cmd-group__label">
+            <span>{{ group.label }}</span>
+            <span class="tabular-nums">{{ group.entries.length }}</span>
+          </p>
+
+          @for (item of group.entries; track item.entry.id) {
+            <button
+              type="button"
+              class="cmd-item"
+              role="option"
+              [id]="item.entry.id"
+              [attr.data-cmd-id]="item.entry.id"
+              [class.is-active]="activeIndex() === item.flatIndex"
+              [attr.aria-selected]="activeIndex() === item.flatIndex"
+              (mouseenter)="setActiveIndex(item.flatIndex)"
+              (click)="executeEntry(item.entry)"
+            >
+              <span class="cmd-item__icon" aria-hidden="true">
+                @switch (item.entry.icon) {
+                  @case ('compass') {
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M4 10H16M16 10L11.5 5.5M16 10L11.5 14.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  }
+                  @case ('layers') {
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <rect
+                        x="3.5"
+                        y="3.5"
+                        width="13"
+                        height="13"
+                        rx="2.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                      <path d="M3.5 8H16.5M8 8V16.5" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                  }
+                  @case ('cpu') {
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <rect
+                        x="5.5"
+                        y="5.5"
+                        width="9"
+                        height="9"
+                        rx="1.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M8 2.75V5.5M12 2.75V5.5M8 14.5V17.25M12 14.5V17.25M2.75 8H5.5M2.75 12H5.5M14.5 8H17.25M14.5 12H17.25"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  }
+                  @default {
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M10 3.25V16.75M3.25 10H16.75M5.4 5.4L14.6 14.6M14.6 5.4L5.4 14.6"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  }
+                }
+              </span>
+
+              <span class="cmd-item__copy">
+                <span class="cmd-item__title">{{ item.entry.title }}</span>
+                <span class="cmd-item__sub">{{ item.entry.subtitle }}</span>
+              </span>
+
+              <span class="cmd-item__badge arch-chip arch-chip--mono">{{ item.entry.badge }}</span>
+            </button>
+          }
+        </div>
+      }
+    }
+  </div>
+
+  <div class="cmd-footer">
+    <span class="cmd-hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+    <span class="cmd-hint"><kbd>↵</kbd> Select</span>
+    <span class="cmd-hint"><kbd>ESC</kbd> Dismiss</span>
+    <span class="cmd-count tabular-nums">{{ filteredEntries().length }} indexed items</span>
+  </div>
+</dialog>

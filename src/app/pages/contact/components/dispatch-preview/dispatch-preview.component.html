@@ -1,0 +1,62 @@
+<aside class="envelope arch-slab" aria-label="Live message preview">
+  <header class="envelope__head">
+    <h3 class="envelope__title">Live Message Preview</h3>
+    <span
+      class="arch-chip arch-chip--mono envelope__badge"
+      [class.arch-chip--active]="isReady() || isDispatched()"
+    >
+      {{ statusLabel() }}
+    </span>
+  </header>
+
+  <dl class="envelope__meta">
+    <div class="envelope__row">
+      <dt>TO</dt>
+      <dd>{{ recipientName() }} &lt;{{ recipientEmail() }}&gt;</dd>
+    </div>
+
+    <div class="envelope__row">
+      <dt>FROM</dt>
+      <dd [class.envelope__placeholder]="!senderName() && !senderEmail()">
+        @if (senderName() || senderEmail()) {
+          {{ senderName() || 'Unnamed Sender' }}
+          @if (senderEmail()) {
+            &lt;{{ senderEmail() }}&gt;
+          }
+        } @else {
+          Your Name &lt;you@organization.com&gt;
+        }
+      </dd>
+    </div>
+
+    <div class="envelope__row">
+      <dt>SCOPE</dt>
+      <dd>{{ topic() }}</dd>
+    </div>
+
+    <div class="envelope__row">
+      <dt>SUBJECT</dt>
+      <dd>{{ computedSubject() }}</dd>
+    </div>
+
+    <div class="envelope__row">
+      <dt>ROUTING</dt>
+      <dd class="tabular-nums">Ho Chi Minh City · UTC+7</dd>
+    </div>
+  </dl>
+
+  <div class="envelope__body">
+    @if (message().trim()) {
+      <p class="envelope__message">{{ message() }}</p>
+    } @else {
+      <p class="envelope__empty">
+        As you compose your project or role brief, the formatted dispatch payload previews here in real time.
+      </p>
+    }
+  </div>
+
+  <footer class="envelope__footer tabular-nums">
+    <span>{{ message().length }} chars</span>
+    <span>{{ wordCount() }} {{ wordCount() === 1 ? 'word' : 'words' }}</span>
+  </footer>
+</aside>

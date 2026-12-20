@@ -1,0 +1,116 @@
+<section class="discipline-ledger" aria-labelledby="disciplines-heading">
+  <header class="ledger-header">
+    <h2 id="disciplines-heading" class="ledger-title">
+      Architectural <span class="editorial-italic">Disciplines</span>
+    </h2>
+    <p class="ledger-intro">
+      Core engineering practices governing system structure, runtime performance, and interface fidelity.
+    </p>
+  </header>
+
+  <div class="ledger-rows">
+    @for (row of rows(); track row.service.title; let i = $index) {
+      <article
+        class="ledger-row"
+        [class.is-expanded]="activeIndex() === i"
+        (mouseenter)="setActive(i)"
+        (focusin)="setActive(i)"
+      >
+        <div class="row-main">
+          <div class="row-heading-zone">
+            <h3 class="row-title">
+              <button
+                type="button"
+                class="row-trigger"
+                [attr.aria-expanded]="activeIndex() === i"
+                [attr.aria-controls]="'discipline-detail-' + i"
+                (click)="toggleRow(i)"
+              >
+                <span>{{ row.service.title }}</span>
+                <svg class="row-toggle-svg" viewBox="0 0 14 14" aria-hidden="true">
+                  <line x1="2.5" y1="7" x2="11.5" y2="7" />
+                  @if (activeIndex() !== i) {
+                    <line x1="7" y1="2.5" x2="7" y2="11.5" />
+                  }
+                </svg>
+              </button>
+            </h3>
+          </div>
+
+          <div class="row-prose-zone">
+            <p class="row-description">{{ row.service.description }}</p>
+
+            <div
+              class="row-drawer"
+              [id]="'discipline-detail-' + i"
+              [class.is-open]="activeIndex() === i"
+            >
+              <div class="row-drawer-inner">
+                <div class="connected-stack">
+                  <span class="connected-label">Connected toolchain:</span>
+                  <ul class="connected-chips">
+                    @for (skill of row.connectedSkills; track skill) {
+                      <li>
+                        <a
+                          [routerLink]="['/resume']"
+                          [queryParams]="{ tech: skill }"
+                          class="arch-chip arch-chip--mono"
+                        >
+                          {{ skill }}
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-diagram-zone" aria-hidden="true">
+            @switch (row.diagramKind) {
+              @case ('architecture') {
+                <svg class="geo-svg" viewBox="0 0 132 68">
+                  <line x1="12" y1="34" x2="120" y2="34" class="geo-axis" />
+                  <line x1="66" y1="6" x2="66" y2="62" class="geo-axis" />
+                  <path d="M 38 34 A 28 28 0 0 1 94 34" class="geo-primary" />
+                  <path d="M 94 34 A 28 28 0 0 1 38 34" class="geo-dashed" />
+                  <circle cx="66" cy="34" r="17" class="geo-secondary" />
+                  <circle cx="66" cy="34" r="3.5" class="geo-node-accent" />
+                  <circle cx="38" cy="34" r="2.5" class="geo-node" />
+                  <circle cx="94" cy="34" r="2.5" class="geo-node" />
+                  <rect x="63.5" y="14.5" width="5" height="5" class="geo-node" />
+                </svg>
+              }
+              @case ('performance') {
+                <svg class="geo-svg" viewBox="0 0 132 68">
+                  <line x1="12" y1="22" x2="120" y2="22" class="geo-threshold" />
+                  <line x1="12" y1="58" x2="120" y2="58" class="geo-axis" />
+                  <line x1="20" y1="14" x2="20" y2="58" class="geo-bar-muted" />
+                  <line x1="30" y1="19" x2="30" y2="58" class="geo-bar-muted" />
+                  <line x1="40" y1="27" x2="40" y2="58" class="geo-bar" />
+                  <line x1="50" y1="31" x2="50" y2="58" class="geo-bar" />
+                  <line x1="60" y1="28" x2="60" y2="58" class="geo-bar" />
+                  <line x1="70" y1="36" x2="70" y2="58" class="geo-bar-accent" />
+                  <line x1="80" y1="40" x2="80" y2="58" class="geo-bar-accent" />
+                  <line x1="90" y1="38" x2="90" y2="58" class="geo-bar-accent" />
+                  <line x1="100" y1="44" x2="100" y2="58" class="geo-bar-accent" />
+                  <line x1="110" y1="47" x2="110" y2="58" class="geo-bar-accent" />
+                </svg>
+              }
+              @case ('responsive') {
+                <svg class="geo-svg" viewBox="0 0 132 68">
+                  <rect x="14" y="8" width="104" height="52" rx="2" class="geo-secondary" />
+                  <line x1="40" y1="8" x2="40" y2="60" class="geo-axis" />
+                  <line x1="66" y1="8" x2="66" y2="60" class="geo-axis" />
+                  <line x1="92" y1="8" x2="92" y2="60" class="geo-axis" />
+                  <rect x="14" y="20" width="60" height="40" rx="2" class="geo-primary" />
+                  <rect x="92" y="24" width="26" height="36" rx="2" class="geo-accent-rect" />
+                </svg>
+              }
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>
